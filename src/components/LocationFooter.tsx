@@ -358,7 +358,7 @@ export function LocationFooter({ lang, onOpenTerms }: LocationFooterProps) {
             </div>
 
             <p className="text-xs text-white/50 text-center sm:text-right">
-              © {new Date().getFullYear()} Shri Sai Motors — Authorized Hero MotoCorp Dealer, Mahuadih, Deoria.
+              © {new Date().getFullYear()} Shri Sai Motors — Authorized Hero MotoCorp Dealer, Mahuadih, Deoria. All Rights Reserved.
             </p>
           </div>
         </div>
