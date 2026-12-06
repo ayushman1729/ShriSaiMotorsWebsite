@@ -103,7 +103,7 @@ export function Navbar({ lang, currentPage, onNavigate, onToggleLang }: NavbarPr
                 e.preventDefault();
                 onNavigate('enquiry');
               }}
-              className="inline-flex items-center justify-center px-3 sm:px-4 py-2 bg-[#EE2326] hover:bg-red-700 text-white text-[11px] sm:text-xs font-semibold transition whitespace-nowrap"
+              className="inline-flex items-center justify-center px-3.5 sm:px-5 py-2 sm:py-2.5 bg-[#EE2326] hover:bg-red-700 text-white text-xs sm:text-[13px] font-semibold transition whitespace-nowrap"
             >
               <span className="sm:hidden">{lang === 'en' ? 'Book Ride' : 'राइड बुक'}</span>
               <span className="hidden sm:inline">
@@ -117,7 +117,7 @@ export function Navbar({ lang, currentPage, onNavigate, onToggleLang }: NavbarPr
                 e.preventDefault();
                 onNavigate('contact');
               }}
-              className="hidden sm:inline-flex items-center justify-center px-4 py-2 bg-[#EE2326] hover:bg-red-700 text-white text-xs font-semibold transition whitespace-nowrap"
+              className="hidden sm:inline-flex items-center justify-center px-5 py-2.5 bg-[#EE2326] hover:bg-red-700 text-white text-[13px] font-semibold transition whitespace-nowrap"
             >
               {lang === 'en' ? 'Contact Us' : 'संपर्क करें'}
             </a>
