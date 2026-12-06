@@ -9,6 +9,8 @@ interface ProductsSectionProps {
   compareIds: string[];
   onToggleCompare: (bike: BikeModel) => void;
   onOpenCompare: () => void;
+  maxItems?: number;
+  onViewAll?: () => void;
 }
 
 const CATEGORIES: { id: 'all' | BikeCategory; label: { en: string; hi: string } }[] = [
@@ -25,6 +27,8 @@ export function ProductsSection({
   compareIds,
   onToggleCompare,
   onOpenCompare,
+  maxItems,
+  onViewAll,
 }: ProductsSectionProps) {
   const [activeTab, setActiveTab] = useState<'all' | BikeCategory>('all');
 
@@ -32,6 +36,8 @@ export function ProductsSection({
     activeTab === 'all'
       ? BIKES_CATALOG
       : BIKES_CATALOG.filter((item) => item.category === activeTab);
+
+  const visibleBikes = maxItems ? filtered.slice(0, maxItems) : filtered;
 
   return (
     <section id="products" className="py-14 bg-white border-t border-slate-200">
@@ -92,7 +98,7 @@ export function ProductsSection({
 
         {/* Exact 4-Column Product Cards matching dealers.heromotocorp.com */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-          {filtered.map((bike) => {
+          {visibleBikes.map((bike) => {
             const isCompared = compareIds.includes(bike.id);
             return (
               <article
@@ -157,6 +163,20 @@ export function ProductsSection({
             );
           })}
         </div>
+
+        {onViewAll && filtered.length > visibleBikes.length && (
+          <div className="mt-10 text-center">
+            <button
+              type="button"
+              onClick={onViewAll}
+              className="inline-flex items-center justify-center px-8 py-3.5 bg-slate-950 hover:bg-[#EE2326] text-white text-xs sm:text-sm font-bold uppercase tracking-wider transition cursor-pointer"
+            >
+              {lang === 'en'
+                ? `Explore All ${BIKES_CATALOG.length} Hero Models →`
+                : `सभी ${BIKES_CATALOG.length} हीरो मॉडल्स देखें →`}
+            </button>
+          </div>
+        )}
       </div>
     </section>
   );

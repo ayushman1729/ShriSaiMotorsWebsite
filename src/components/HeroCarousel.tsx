@@ -69,7 +69,7 @@ export function HeroCarousel({ lang, selectedModel, onOpenTerms }: HeroCarouselP
       mobileImage: '/images/hero-xtreme160r-banner.jpg',
       fallbackImage: '/images/bike-sport.jpg',
       bgClass: 'bg-[#07080A]',
-      imgClass: 'object-contain sm:object-cover object-center',
+      imgClass: 'object-cover object-center',
     },
   ];
 
@@ -117,7 +117,7 @@ export function HeroCarousel({ lang, selectedModel, onOpenTerms }: HeroCarouselP
         onMouseEnter={() => setIsPaused(true)}
         onMouseLeave={() => setIsPaused(false)}
       >
-        <div className="relative w-full aspect-[525/520] sm:aspect-[2880/760] max-h-[460px]">
+        <div className="relative w-full aspect-[16/10] sm:aspect-[2880/760] max-h-[460px]">
           {slides.map((slide, idx) => {
             const isActive = idx === slideIndex;
             return (
