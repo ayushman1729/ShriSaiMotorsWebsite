@@ -46,7 +46,7 @@ export function Navbar({
 
   return (
     <header
-      className={`font-hero-tech z-50 ${
+      className={`font-transducer z-50 ${
         currentPage === 'home'
           ? `absolute inset-x-0 top-0 ${
               mobileOpen ? 'bg-white border-b border-slate-200' : 'bg-transparent'
@@ -74,7 +74,7 @@ export function Navbar({
               }`}
             />
             <span
-              className={`font-hero-tech text-[10px] sm:text-[11px] font-extrabold uppercase tracking-[0.14em] leading-none mt-1 ${
+              className={`font-transducer text-[10px] sm:text-[11px] font-extrabold uppercase tracking-[0.14em] leading-none mt-1 ${
                 isTransparentMobileHeader ? 'text-white md:text-slate-900' : 'text-slate-900'
               }`}
             >
@@ -94,10 +94,10 @@ export function Navbar({
                     e.preventDefault();
                     onNavigate(link.page);
                   }}
-                  className={`relative py-1 text-[15px] lg:text-[16px] tracking-[0.01em] transition ${
+                  className={`relative py-1 text-[16px] leading-[1.2] tracking-[0.01em] transition ${
                     isActive
                       ? 'text-[#EE2326] font-semibold'
-                      : 'text-[#111827] font-medium hover:text-[#EE2326]'
+                      : 'text-black font-normal hover:text-[#EE2326]'
                   }`}
                 >
                   {link.label}
@@ -164,10 +164,10 @@ export function Navbar({
                 setMobileOpen(false);
                 onNavigate(link.page);
               }}
-              className={`block px-3 py-2.5 rounded-lg text-sm font-medium ${
+              className={`block px-3 py-2.5 rounded-lg text-[16px] leading-[1.2] ${
                 currentPage === link.page
-                  ? 'text-[#EE2326] bg-red-50'
-                  : 'text-slate-800 hover:bg-red-50 hover:text-[#EE2326]'
+                  ? 'text-[#EE2326] bg-red-50 font-semibold'
+                  : 'text-black font-normal hover:bg-red-50 hover:text-[#EE2326]'
               }`}
             >
               {link.label}
