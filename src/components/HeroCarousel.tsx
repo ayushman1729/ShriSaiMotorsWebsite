@@ -166,7 +166,13 @@ export function HeroCarousel({ lang, selectedModel, onOpenTerms }: HeroCarouselP
         onMouseEnter={() => setIsPaused(true)}
         onMouseLeave={() => setIsPaused(false)}
       >
-        <div className="relative w-full aspect-[16/10] sm:aspect-[2880/760] max-h-[460px]">
+        <div
+          className={`relative w-full transition-all duration-500 ${
+            slideIndex === 0
+              ? 'aspect-[16/9] sm:aspect-auto sm:h-[calc(100vh-76px)] sm:min-h-[540px] sm:max-h-[820px]'
+              : 'aspect-[16/10] sm:aspect-[2880/760] max-h-[460px]'
+          }`}
+        >
           {slides.map((slide, idx) => {
             const isActive = idx === slideIndex;
             return (
