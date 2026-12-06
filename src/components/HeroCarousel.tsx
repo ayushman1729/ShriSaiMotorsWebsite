@@ -62,8 +62,8 @@ export function HeroCarousel({ lang, selectedModel, onOpenTerms }: HeroCarouselP
   const HERO_VIDEO = {
     id: 'hero-video-film',
     youtubeId: 'lQhlzc2gWTY',
-    start: 0,
-    end: 30,
+    start: 45,
+    end: 85,
   };
 
   const slides = [
