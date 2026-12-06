@@ -48,7 +48,7 @@ export function Navbar({
       className={`z-50 border-b ${
         isMobileHome
           ? `fixed inset-x-0 top-0 border-transparent ${
-              mobileOpen ? 'bg-slate-950/95' : 'bg-gradient-to-b from-black/60 via-black/25 to-transparent'
+              mobileOpen ? 'bg-slate-950/95' : 'bg-gradient-to-b from-black/40 to-transparent'
             } md:sticky md:top-0 md:border-slate-200 md:bg-none md:bg-white`
           : 'sticky top-0 border-slate-200 bg-white'
       }`}
