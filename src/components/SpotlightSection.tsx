@@ -1,6 +1,7 @@
 ﻿import { useState } from 'react';
 import { ArrowRight, Zap, Shield, Gauge, MessageCircle } from 'lucide-react';
 import { Language, buildWhatsAppUrl } from '../data/dealership';
+import { ImageWithSkeleton } from './ImageWithSkeleton';
 
 interface SpotlightSectionProps {
   lang: Language;
@@ -212,9 +213,11 @@ export function SpotlightSection({ lang, onBookModel }: SpotlightSectionProps) {
                 </span>
               </div>
               <div className="aspect-[16/10] w-full flex items-center justify-center">
-                <img
+                <ImageWithSkeleton
+                  key={data.image}
                   src={data.image}
                   alt={data.title}
+                  skeletonClassName="bg-slate-200/80 rounded-xl"
                   className="w-full h-full object-contain drop-shadow-xl transition-all duration-300"
                 />
               </div>

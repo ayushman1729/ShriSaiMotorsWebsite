@@ -23,6 +23,7 @@ interface HeroCarouselProps {
 export function HeroCarousel({ lang, selectedModel, onOpenTerms }: HeroCarouselProps) {
   const [slideIndex, setSlideIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
+  const [loadedSlides, setLoadedSlides] = useState<Record<string, boolean>>({});
 
   // Submit An Enquiry Form State
   const [name, setName] = useState('');
@@ -120,15 +121,27 @@ export function HeroCarousel({ lang, selectedModel, onOpenTerms }: HeroCarouselP
                   slide.bgClass
                 } ${isActive ? 'opacity-100 z-10' : 'opacity-0 z-0 pointer-events-none'}`}
               >
-                <picture className="w-full h-full block">
+                <picture className="w-full h-full block relative">
+                  {!loadedSlides[slide.id] && (
+                    <div
+                      aria-hidden="true"
+                      className="absolute inset-0 bg-slate-800 animate-pulse"
+                    />
+                  )}
                   <source media="(max-width: 639px)" srcSet={slide.mobileImage} />
                   <img
                     src={slide.image}
+                    onLoad={() =>
+                      setLoadedSlides((prev) => ({ ...prev, [slide.id]: true }))
+                    }
                     onError={(e) => {
                       e.currentTarget.src = slide.fallbackImage;
+                      setLoadedSlides((prev) => ({ ...prev, [slide.id]: true }));
                     }}
                     alt={slide.alt}
-                    className={`w-full h-full ${slide.imgClass}`}
+                    className={`w-full h-full ${slide.imgClass} transition-opacity duration-300 ${
+                      loadedSlides[slide.id] ? 'opacity-100' : 'opacity-0'
+                    }`}
                   />
                 </picture>
               </div>

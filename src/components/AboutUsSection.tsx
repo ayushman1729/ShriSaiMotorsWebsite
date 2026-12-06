@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { Language } from '../data/dealership';
+import { ImageWithSkeleton } from './ImageWithSkeleton';
 
 interface AboutUsSectionProps {
   lang: Language;
@@ -161,14 +162,19 @@ export function AboutUsSection({ lang }: AboutUsSectionProps) {
           {/* Left Side Image */}
           <div className="relative w-full lg:w-[62%] h-[280px] sm:h-[380px] lg:h-[460px] overflow-hidden bg-slate-900">
             {ABOUT_SLIDES.map((slide, idx) => (
-              <img
+              <div
                 key={slide.id}
-                src={slide.image}
-                alt={slide.alt}
-                className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-700 ${
+                className={`absolute inset-0 w-full h-full transition-opacity duration-700 ${
                   idx === activeIndex ? 'opacity-100' : 'opacity-0 pointer-events-none'
                 }`}
-              />
+              >
+                <ImageWithSkeleton
+                  src={slide.image}
+                  alt={slide.alt}
+                  skeletonClassName="bg-slate-800"
+                  className="w-full h-full object-cover"
+                />
+              </div>
             ))}
           </div>
 

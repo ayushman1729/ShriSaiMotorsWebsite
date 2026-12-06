@@ -11,6 +11,7 @@
   List,
 } from 'lucide-react';
 import { Language, SERVICES, buildWhatsAppUrl } from '../data/dealership';
+import { ImageWithSkeleton } from './ImageWithSkeleton';
 
 interface ServicesOffersSectionProps {
   lang: Language;
@@ -55,9 +56,10 @@ export function ServicesOffersSection({ lang, onOpenEnquiry }: ServicesOffersSec
               rel="noopener noreferrer"
               className="group relative min-h-[460px] overflow-hidden bg-black shadow-sm transition-shadow duration-300 hover:shadow-xl lg:min-h-0 [clip-path:polygon(0_0,100%_0,100%_93%,93%_100%,0_100%)]"
             >
-              <img
+              <ImageWithSkeleton
                 src="/images/offer-goodlife.jpg"
                 alt="Hero Goodlife Benefits"
+                skeletonClassName="bg-slate-800"
                 className="absolute inset-0 h-full w-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black via-black/70 via-35% to-transparent" />
@@ -84,9 +86,10 @@ export function ServicesOffersSection({ lang, onOpenEnquiry }: ServicesOffersSec
                 rel="noopener noreferrer"
                 className="group relative min-h-[225px] overflow-hidden bg-black shadow-sm transition-shadow duration-300 hover:shadow-xl lg:min-h-0"
               >
-                <img
+                <ImageWithSkeleton
                   src="/images/offer-finance.jpg"
                   alt="Easy Finance"
+                  skeletonClassName="bg-slate-800"
                   className="absolute inset-0 h-full w-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-105"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/55 via-45% to-transparent" />
@@ -111,9 +114,10 @@ export function ServicesOffersSection({ lang, onOpenEnquiry }: ServicesOffersSec
                 rel="noopener noreferrer"
                 className="group relative min-h-[225px] overflow-hidden bg-black shadow-sm transition-shadow duration-300 hover:shadow-xl lg:min-h-0"
               >
-                <img
+                <ImageWithSkeleton
                   src="/images/offer-corporate.jpg"
                   alt="Special Corporate Benefits"
+                  skeletonClassName="bg-slate-800"
                   className="absolute inset-0 h-full w-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/55 via-45% to-transparent" />
@@ -151,9 +155,10 @@ export function ServicesOffersSection({ lang, onOpenEnquiry }: ServicesOffersSec
               rel="noopener noreferrer"
               className="group relative min-h-[460px] overflow-hidden bg-black shadow-sm transition-shadow duration-300 hover:shadow-xl lg:min-h-0 [clip-path:polygon(0_0,100%_0,100%_93%,93%_100%,0_100%)]"
             >
-              <img
+              <ImageWithSkeleton
                 src="/images/offer-gurudakshina.jpg"
                 alt="Gurudakshina Offer"
+                skeletonClassName="bg-slate-800"
                 className="absolute inset-0 h-full w-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-105"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black via-black/70 via-35% to-transparent" />
