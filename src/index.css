@@ -13,6 +13,10 @@
   h1, h2, h3, h4, .font-display {
     font-family: "Plus Jakarta Sans", "Noto Sans Devanagari", "Inter", system-ui, sans-serif;
   }
+
+  .font-hero-tech {
+    font-family: "Chakra Petch", "Noto Sans Devanagari", sans-serif;
+  }
 }
 
 .hero-grid-pattern {

@@ -11,10 +11,8 @@ import {
   Volume2,
   VolumeX,
   RefreshCw,
-  ClipboardList,
   Wallet,
   Headphones,
-  ArrowUpRight,
 } from 'lucide-react';
 import { BIKES_CATALOG, DEALERSHIP, Language, buildWhatsAppUrl } from '../data/dealership';
 import type { PageRoute } from './Navbar';
@@ -163,25 +161,19 @@ export function HeroCarousel({
         </div>
       </div>
 
-      {/* 1.5 Hero MotoCorp Style Black "HOW CAN WE HELP YOU?" Bar */}
-      <div className="bg-black text-white border-y border-white/10">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-7">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
-            <h2 className="font-display text-base sm:text-lg font-extrabold uppercase tracking-[0.14em] text-white">
-              {lang === 'en' ? 'HOW CAN WE HELP YOU?' : 'हम आपकी क्या मदद कर सकते हैं?'}
-            </h2>
-            <span className="text-[11px] font-semibold uppercase tracking-widest text-[#EE2326]">
-              {lang === 'en' ? 'Quick Showroom Actions' : 'तुरंत शोरूम सेवाएं'}
-            </span>
-          </div>
+      {/* 1.5 Official Hero MotoCorp Style "How can we help you?" Overlapping Black Section */}
+      <div className="relative z-20 bg-black text-white lg:-mt-14 lg:pt-6 pb-10 sm:pb-12 lg:[clip-path:polygon(0_0,35%_0,41%_56px,100%_56px,100%_100%,0_100%)]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 lg:pt-2">
+          <p className="font-hero-tech text-[19px] font-medium text-white mb-6 sm:mb-8">
+            {lang === 'en' ? 'How can we help you?' : 'हम आपकी क्या मदद कर सकते हैं?'}
+          </p>
 
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
             {[
               {
                 id: 'exchange',
                 icon: RefreshCw,
-                title: lang === 'en' ? 'Exchange' : 'बाइक एक्सचेंज',
-                sub: lang === 'en' ? 'Get best value for old bike' : 'पुरानी बाइक की सही कीमत',
+                title: lang === 'en' ? 'Exchange your Bike' : 'बाइक एक्सचेंज करें',
                 onClick: () => {
                   setModelOrService('Bike Exchange Valuation');
                   document.getElementById('enquiry')?.scrollIntoView({ behavior: 'smooth' });
@@ -189,37 +181,34 @@ export function HeroCarousel({
               },
               {
                 id: 'enquiry',
-                icon: ClipboardList,
-                title: lang === 'en' ? 'Enquiry' : 'नई बाइक पूछताछ',
-                sub: lang === 'en' ? 'On-road price & test ride' : 'ऑन-रोड कीमत व टेस्ट राइड',
+                icon: MapPin,
+                title: lang === 'en' ? 'Book Test Ride' : 'टेस्ट राइड बुक करें',
                 onClick: () => {
                   document.getElementById('enquiry')?.scrollIntoView({ behavior: 'smooth' });
-                },
-              },
-              {
-                id: 'finance',
-                icon: Wallet,
-                title: lang === 'en' ? 'Finance' : 'आसान फाइनेंस',
-                sub: lang === 'en' ? 'Low down-payment & EMI' : 'कम डाउन पेमेंट व EMI',
-                onClick: () => {
-                  setModelOrService('Two-Wheeler Finance / EMI');
-                  if (onNavigate) {
-                    onNavigate('enquiry');
-                  } else {
-                    document.getElementById('enquiry')?.scrollIntoView({ behavior: 'smooth' });
-                  }
                 },
               },
               {
                 id: 'support',
                 icon: Headphones,
                 title: lang === 'en' ? 'Help & Support' : 'सहायता व सर्विस',
-                sub: lang === 'en' ? 'Service, parts & showroom care' : 'सर्विस, पार्ट्स व मदद',
                 onClick: () => {
                   if (onNavigate) {
                     onNavigate('contact');
                   } else {
                     document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
+                  }
+                },
+              },
+              {
+                id: 'finance',
+                icon: Wallet,
+                title: lang === 'en' ? 'Finance & EMI' : 'आसान फाइनेंस व EMI',
+                onClick: () => {
+                  setModelOrService('Two-Wheeler Finance / EMI');
+                  if (onNavigate) {
+                    onNavigate('enquiry');
+                  } else {
+                    document.getElementById('enquiry')?.scrollIntoView({ behavior: 'smooth' });
                   }
                 },
               },
@@ -230,22 +219,15 @@ export function HeroCarousel({
                   key={item.id}
                   type="button"
                   onClick={item.onClick}
-                  className="group bg-white/[0.05] hover:bg-white/[0.1] border border-white/15 hover:border-[#EE2326] p-4 sm:p-5 text-left flex items-center justify-between gap-3 transition cursor-pointer"
+                  className="group bg-[#242426] hover:bg-[#2F2F33] py-7 sm:py-9 px-4 flex flex-col items-center justify-center text-center transition cursor-pointer [clip-path:polygon(16px_0,100%_0,100%_calc(100%-16px),calc(100%-16px)_100%,0_100%,0_16px)]"
                 >
-                  <div className="flex items-center gap-3.5 min-w-0">
-                    <div className="w-10 h-10 bg-[#EE2326]/15 border border-[#EE2326]/30 text-[#EE2326] flex items-center justify-center shrink-0">
-                      <Icon className="w-5 h-5" />
-                    </div>
-                    <div className="min-w-0">
-                      <div className="font-display text-sm sm:text-base font-bold text-white truncate">
-                        {item.title}
-                      </div>
-                      <div className="text-[11px] sm:text-xs text-slate-400 truncate mt-0.5">
-                        {item.sub}
-                      </div>
-                    </div>
+                  <div className="relative inline-flex items-center justify-center">
+                    <Icon className="w-6 h-6 text-white transition-transform duration-300 group-hover:scale-110" />
+                    <span className="absolute -top-1 -right-1 w-2 h-2 rounded-full bg-[#EE2326]" />
                   </div>
-                  <ArrowUpRight className="w-4 h-4 text-[#EE2326] shrink-0 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                  <span className="font-hero-tech mt-3.5 text-sm sm:text-[15px] font-medium text-white tracking-wide">
+                    {item.title}
+                  </span>
                 </button>
               );
             })}
