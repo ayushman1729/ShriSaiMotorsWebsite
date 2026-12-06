@@ -1,0 +1,21 @@
+@import "tailwindcss";
+
+@theme {
+  --color-red-600: #ee2326;
+  --color-red-700: #c81b1e;
+}
+
+@layer base {
+  body {
+    font-family: "Inter", "Noto Sans Devanagari", system-ui, -apple-system, sans-serif;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: "Plus Jakarta Sans", "Noto Sans Devanagari", "Inter", system-ui, sans-serif;
+  }
+}
+
+.hero-grid-pattern {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
