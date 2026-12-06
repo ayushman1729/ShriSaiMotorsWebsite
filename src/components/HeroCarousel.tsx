@@ -11,15 +11,18 @@ import {
   Volume2,
   VolumeX,
   RefreshCw,
-  Wallet,
+  Tag,
   Headphones,
 } from 'lucide-react';
 import { BIKES_CATALOG, DEALERSHIP, Language, buildWhatsAppUrl } from '../data/dealership';
 import type { PageRoute } from './Navbar';
+import { ExchangeVehicleModal } from './ExchangeVehicleModal';
+import { TestRideModal } from './TestRideModal';
 
 interface HeroCarouselProps {
   lang: Language;
   selectedModel: string;
+  isHomePage?: boolean;
   onQuickSelectModel: (modelName: string) => void;
   onOpenTerms: () => void;
   onNavigate?: (page: PageRoute) => void;
@@ -35,6 +38,7 @@ function isShowroomOpenIST(): boolean {
 export function HeroCarousel({
   lang,
   selectedModel,
+  isHomePage = false,
   onOpenTerms,
   onNavigate,
 }: HeroCarouselProps) {
@@ -42,6 +46,11 @@ export function HeroCarousel({
   const [showSoundBadge, setShowSoundBadge] = useState(true);
   const hideBadgeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
+  const helpSectionRef = useRef<HTMLDivElement>(null);
+  const helpContentRef = useRef<HTMLDivElement>(null);
+  const helpScrollOffsetRef = useRef(42);
+  const [isExchangeModalOpen, setIsExchangeModalOpen] = useState(false);
+  const [isTestRideModalOpen, setIsTestRideModalOpen] = useState(false);
   const [isOpenNow, setIsOpenNow] = useState<boolean>(isShowroomOpenIST);
 
   useEffect(() => {
@@ -49,6 +58,47 @@ export function HeroCarousel({
       setIsOpenNow(isShowroomOpenIST());
     }, 60000);
     return () => clearInterval(statusTimer);
+  }, []);
+
+  useEffect(() => {
+    const section = helpSectionRef.current;
+    if (!section) return;
+
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      helpScrollOffsetRef.current = 0;
+      section.style.setProperty('--help-scroll-y', '0px');
+      return;
+    }
+
+    let frame = 0;
+    const updateScrollReveal = () => {
+      frame = 0;
+      const top = section.getBoundingClientRect().top - helpScrollOffsetRef.current;
+      const progress = Math.max(
+        0,
+        Math.min(1, (window.innerHeight * 0.92 - top) / (window.innerHeight * 0.48))
+      );
+      const easedProgress = 1 - Math.pow(1 - progress, 3);
+      const offset = window.matchMedia('(max-width: 1023px)').matches
+        ? 0
+        : 42 * (1 - easedProgress);
+
+      helpScrollOffsetRef.current = offset;
+      section.style.setProperty('--help-scroll-y', `${offset}px`);
+    };
+    const scheduleScrollReveal = () => {
+      if (!frame) frame = window.requestAnimationFrame(updateScrollReveal);
+    };
+
+    scheduleScrollReveal();
+    window.addEventListener('scroll', scheduleScrollReveal, { passive: true });
+    window.addEventListener('resize', scheduleScrollReveal);
+
+    return () => {
+      window.removeEventListener('scroll', scheduleScrollReveal);
+      window.removeEventListener('resize', scheduleScrollReveal);
+      if (frame) window.cancelAnimationFrame(frame);
+    };
   }, []);
 
   // Submit An Enquiry Form State
@@ -104,88 +154,121 @@ export function HeroCarousel({
         Shri Sai Motors — Hero MotoCorp Authorized Dealership &amp; Service Center, Mahuadih, Deoria
       </h1>
 
-      {/* 1. Single Crisp Hero Video Banner */}
-      <div className="relative w-full overflow-hidden bg-black">
-        <div
-          onClick={toggleMute}
-          role="button"
-          tabIndex={0}
-          onKeyDown={(e) => {
-            if (e.key === 'Enter' || e.key === ' ') {
-              e.preventDefault();
-              toggleMute();
-            }
-          }}
-          aria-label={isMuted ? 'Tap to unmute video' : 'Tap to mute video'}
-          className="relative w-full aspect-[16/9] sm:aspect-auto sm:h-[540px] lg:h-[calc(100vh-120px)] lg:min-h-[540px] lg:max-h-[680px] cursor-pointer select-none"
-        >
-          <video
-            ref={videoRef}
-            src="/videos/hero-film.mp4"
-            poster="/images/hero-destini-banner.jpg"
-            autoPlay
-            muted={isMuted}
-            loop
-            playsInline
-            preload="auto"
-            className="w-full h-full object-cover object-center"
-          />
-          <div
-            aria-hidden="true"
-            className={`pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-20 w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-black/35 backdrop-blur-xs text-white/95 shadow-[0_8px_30px_rgba(0,0,0,0.45)] flex items-center justify-center transition-all duration-300 ${
-              showSoundBadge ? 'opacity-100 scale-100' : 'opacity-0 scale-90'
-            }`}
-          >
-            {isMuted ? (
-              <VolumeX className="w-7 h-7 sm:w-8 sm:h-8 drop-shadow" />
-            ) : (
-              <Volume2 className="w-7 h-7 sm:w-8 sm:h-8 drop-shadow" />
-            )}
+      <div className="hero-help-stage relative bg-black">
+        {/* The video stays pinned while the help panel scrolls over it. */}
+        <div className={`sticky z-0 ${isHomePage ? 'top-0 md:top-[76px]' : 'top-[76px]'}`}>
+          {/* 1. Single Crisp Hero Video Banner */}
+          <div className="relative w-full overflow-hidden bg-black">
+            <div
+              onClick={toggleMute}
+              role="button"
+              tabIndex={0}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                  e.preventDefault();
+                  toggleMute();
+                }
+              }}
+              aria-label={isMuted ? 'Tap to unmute video' : 'Tap to mute video'}
+              className={`relative w-full ${
+                isHomePage
+                  ? 'h-[calc(100svh-14px-env(safe-area-inset-bottom))] min-h-[320px]'
+                  : 'aspect-[16/9]'
+              } sm:aspect-auto sm:h-[540px] sm:min-h-0 lg:h-[calc(100vh-120px)] lg:min-h-[540px] lg:max-h-[680px] cursor-pointer select-none`}
+            >
+              <video
+                ref={videoRef}
+                src="/videos/hero-film.mp4"
+                poster="/images/hero-destini-banner.jpg"
+                autoPlay
+                muted={isMuted}
+                loop
+                playsInline
+                preload="auto"
+                className="w-full h-full object-cover object-center"
+              />
+              <div
+                aria-hidden="true"
+                className={`pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-20 w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-black/35 backdrop-blur-xs text-white/95 shadow-[0_8px_30px_rgba(0,0,0,0.45)] flex items-center justify-center transition-all duration-300 ${
+                  showSoundBadge ? 'opacity-100 scale-100' : 'opacity-0 scale-90'
+                }`}
+              >
+                {isMuted ? (
+                  <VolumeX className="w-7 h-7 sm:w-8 sm:h-8 drop-shadow" />
+                ) : (
+                  <Volume2 className="w-7 h-7 sm:w-8 sm:h-8 drop-shadow" />
+                )}
+              </div>
+              {/* Always-visible subtle corner speaker toggle */}
+              <button
+                type="button"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  toggleMute();
+                }}
+                aria-label={isMuted ? 'Unmute video' : 'Mute video'}
+                className="absolute bottom-4 lg:bottom-16 right-4 z-20 w-10 h-10 rounded-full bg-black/55 hover:bg-[#EE2326] text-white flex items-center justify-center border border-white/25 backdrop-blur-xs shadow-lg transition cursor-pointer"
+              >
+                {isMuted ? (
+                  <VolumeX className="w-4 h-4" />
+                ) : (
+                  <Volume2 className="w-4 h-4" />
+                )}
+              </button>
+            </div>
           </div>
-          {/* Always-visible subtle corner speaker toggle */}
-          <button
-            type="button"
-            onClick={(e) => {
-              e.stopPropagation();
-              toggleMute();
-            }}
-            aria-label={isMuted ? 'Unmute video' : 'Mute video'}
-            className="absolute bottom-4 lg:bottom-16 right-4 z-20 w-10 h-10 rounded-full bg-black/55 hover:bg-[#EE2326] text-white flex items-center justify-center border border-white/25 backdrop-blur-xs shadow-lg transition cursor-pointer"
-          >
-            {isMuted ? (
-              <VolumeX className="w-4 h-4" />
-            ) : (
-              <Volume2 className="w-4 h-4" />
-            )}
-          </button>
         </div>
-      </div>
 
       {/* 1.5 Official Hero MotoCorp Style "How can we help you?" Overlapping Black Section */}
-      <div className="relative z-20 bg-black text-white lg:-mt-12 lg:pt-5 pb-10 sm:pb-12 lg:[clip-path:polygon(0_0,35%_0,41%_52px,100%_52px,100%_100%,0_100%)]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 lg:pt-2">
-          <p className="font-hero-tech text-[19px] font-medium text-white mb-8 sm:mb-9">
+      <div
+        ref={helpSectionRef}
+        onPointerMove={(event) => {
+          if (
+            event.pointerType === 'touch' ||
+            window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
+            !helpContentRef.current
+          ) {
+            return;
+          }
+
+          const bounds = event.currentTarget.getBoundingClientRect();
+          const x = (event.clientX - bounds.left) / bounds.width;
+          const y = (event.clientY - bounds.top) / bounds.height;
+          const content = helpContentRef.current;
+
+          content.style.setProperty('--help-tilt-x', `${(0.5 - y) * 0.8}deg`);
+          content.style.setProperty('--help-tilt-y', `${(x - 0.5) * 0.8}deg`);
+          content.style.setProperty('--help-pointer-x', `${(x - 0.5) * 4}px`);
+          content.style.setProperty('--help-pointer-y', `${(y - 0.5) * 3}px`);
+        }}
+        onPointerLeave={() => {
+          const content = helpContentRef.current;
+          if (!content) return;
+          content.style.removeProperty('--help-tilt-x');
+          content.style.removeProperty('--help-tilt-y');
+          content.style.removeProperty('--help-pointer-x');
+          content.style.removeProperty('--help-pointer-y');
+        }}
+        className="help-section-motion relative z-20 -mt-10 bg-black text-white pb-24 sm:pb-12 [clip-path:polygon(0_0,35%_0,55%_40px,100%_40px,100%_100%,0_100%)] lg:-mt-16 lg:pt-5 lg:[clip-path:polygon(0_0,35%_0,41%_52px,100%_52px,100%_100%,0_100%)]"
+      >
+        <div ref={helpContentRef} className="help-content-motion max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-[52px] lg:pt-2">
+          <p className="font-hero-tech mb-8 text-[19px] font-medium text-white sm:mb-9">
             {lang === 'en' ? 'How can we help you?' : 'हम आपकी क्या मदद कर सकते हैं?'}
           </p>
 
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+          <div className="grid grid-cols-2 gap-4 sm:gap-5 lg:grid-cols-4">
             {[
               {
                 id: 'exchange',
                 icon: RefreshCw,
                 title: lang === 'en' ? 'Exchange your Bike' : 'बाइक एक्सचेंज करें',
-                onClick: () => {
-                  setModelOrService('Bike Exchange Valuation');
-                  document.getElementById('enquiry')?.scrollIntoView({ behavior: 'smooth' });
-                },
+                onClick: () => setIsExchangeModalOpen(true),
               },
               {
                 id: 'enquiry',
                 icon: MapPin,
                 title: lang === 'en' ? 'Book Test Ride' : 'टेस्ट राइड बुक करें',
-                onClick: () => {
-                  document.getElementById('enquiry')?.scrollIntoView({ behavior: 'smooth' });
-                },
+                onClick: () => setIsTestRideModalOpen(true),
               },
               {
                 id: 'support',
@@ -200,15 +283,14 @@ export function HeroCarousel({
                 },
               },
               {
-                id: 'finance',
-                icon: Wallet,
-                title: lang === 'en' ? 'Finance & EMI' : 'आसान फाइनेंस व EMI',
+                id: 'offers',
+                icon: Tag,
+                title: lang === 'en' ? 'Our Offers' : 'हमारे ऑफ़र',
                 onClick: () => {
-                  setModelOrService('Two-Wheeler Finance / EMI');
                   if (onNavigate) {
-                    onNavigate('enquiry');
+                    onNavigate('offers');
                   } else {
-                    document.getElementById('enquiry')?.scrollIntoView({ behavior: 'smooth' });
+                    window.location.hash = '#/offers';
                   }
                 },
               },
@@ -219,13 +301,13 @@ export function HeroCarousel({
                   key={item.id}
                   type="button"
                   onClick={item.onClick}
-                  className="group bg-[#242426] hover:bg-[#2F2F33] py-7 sm:py-9 px-4 flex flex-col items-center justify-center text-center transition cursor-pointer [clip-path:polygon(16px_0,100%_0,100%_calc(100%-16px),calc(100%-16px)_100%,0_100%,0_16px)]"
+                  className="group flex cursor-pointer flex-col items-center justify-center bg-[#292929] px-4 py-7 text-center transition-[transform,background-color,box-shadow] duration-300 ease-out hover:-translate-y-1 hover:bg-[#333] hover:shadow-[0_12px_30px_rgba(237,28,36,0.12)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#ED1C24] sm:py-9 [clip-path:polygon(20px_0,100%_0,100%_calc(100%-20px),calc(100%-20px)_100%,0_100%,0_20px)]"
                 >
                   <div className="relative inline-flex items-center justify-center">
-                    <Icon className="w-6 h-6 text-white transition-transform duration-300 group-hover:scale-110" />
-                    <span className="absolute -top-1 -right-1 w-2 h-2 rounded-full bg-[#EE2326]" />
+                    <Icon className="h-6 w-6 text-white transition-transform duration-300 group-hover:scale-110" />
+                    <span aria-hidden="true" className="absolute -right-1 -top-1 h-2 w-2 rounded-full bg-[#ED1C24]" />
                   </div>
-                  <span className="font-hero-tech mt-3.5 text-sm sm:text-[15px] font-medium text-white tracking-wide">
+                  <span className="font-hero-tech mt-3.5 text-sm font-medium tracking-wide text-white sm:text-[15px]">
                     {item.title}
                   </span>
                 </button>
@@ -234,6 +316,19 @@ export function HeroCarousel({
           </div>
         </div>
       </div>
+      </div>
+
+      <ExchangeVehicleModal
+        isOpen={isExchangeModalOpen}
+        lang={lang}
+        onClose={() => setIsExchangeModalOpen(false)}
+      />
+      <TestRideModal
+        isOpen={isTestRideModalOpen}
+        lang={lang}
+        initialModel={selectedModel}
+        onClose={() => setIsTestRideModalOpen(false)}
+      />
 
       {/* 2. Exact Official Two-Column Cards Below Banner */}
       <div id="enquiry" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">

@@ -30,6 +30,7 @@ export function Navbar({
   onOpenBookRide,
 }: NavbarProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const isMobileHome = currentPage === 'home';
 
   const navLinks: { page: PageRoute; href: string; label: string }[] = [
     { page: 'home', href: '#/', label: lang === 'en' ? 'Home' : 'होम' },
@@ -43,7 +44,13 @@ export function Navbar({
   ];
 
   return (
-    <header className="sticky top-0 z-50 bg-white border-b border-slate-200">
+    <header
+      className={`z-50 border-b ${
+        isMobileHome
+          ? 'absolute inset-x-0 top-0 border-transparent bg-black/90 backdrop-blur-none md:sticky md:top-0 md:border-slate-200 md:bg-white'
+          : 'sticky top-0 border-slate-200 bg-white'
+      }`}
+    >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-[76px]">
           {/* Official Horizontal Hero Logo Lockup */}
@@ -59,9 +66,15 @@ export function Navbar({
             <img
               src="/images/hero-horizontal-logo.png"
               alt="Hero"
-              className="h-7 sm:h-8 w-auto object-contain"
+              className={`h-7 sm:h-8 w-auto object-contain ${
+                isMobileHome ? 'brightness-0 invert md:brightness-100 md:invert-0' : ''
+              }`}
             />
-            <span className="font-display text-[10px] sm:text-[11px] font-extrabold uppercase tracking-[0.14em] text-slate-900 leading-none mt-1">
+            <span
+              className={`font-display text-[10px] sm:text-[11px] font-extrabold uppercase tracking-[0.14em] leading-none mt-1 ${
+                isMobileHome ? 'text-white md:text-slate-900' : 'text-slate-900'
+              }`}
+            >
               {lang === 'en' ? 'Shri Sai Motors' : 'श्री साईं मोटर्स'}
             </span>
           </a>
@@ -98,7 +111,11 @@ export function Navbar({
             <button
               type="button"
               onClick={onToggleLang}
-              className="inline-flex items-center gap-1 px-2 py-1 rounded text-xs font-medium text-slate-500 hover:text-[#EE2326] transition cursor-pointer"
+              className={`inline-flex items-center gap-1 px-2 py-1 rounded text-xs font-medium transition cursor-pointer ${
+                isMobileHome
+                  ? 'text-white hover:text-[#EE2326] md:text-slate-500'
+                  : 'text-slate-500 hover:text-[#EE2326]'
+              }`}
               aria-label="Switch language"
             >
               <Globe className="w-3.5 h-3.5" />
@@ -108,7 +125,7 @@ export function Navbar({
             <button
               type="button"
               onClick={onOpenBookRide}
-              className="inline-flex items-center justify-center px-3.5 sm:px-5 py-2 sm:py-2.5 bg-[#EE2326] hover:bg-red-700 text-white text-xs sm:text-[13px] font-semibold transition whitespace-nowrap cursor-pointer"
+              className="hidden md:inline-flex items-center justify-center border border-[#ED1C24] bg-white px-3.5 py-2 text-xs font-semibold uppercase tracking-wide text-[#ED1C24] transition hover:bg-[#ED1C24] hover:text-white sm:px-5 sm:py-2.5 sm:text-[13px] whitespace-nowrap cursor-pointer"
             >
               <span className="sm:hidden">{lang === 'en' ? 'Book Ride' : 'राइड बुक'}</span>
               <span className="hidden sm:inline">
@@ -119,7 +136,9 @@ export function Navbar({
             <button
               type="button"
               onClick={() => setMobileOpen(!mobileOpen)}
-              className="md:hidden p-2 rounded-md text-slate-800 hover:bg-slate-100"
+              className={`md:hidden p-2 rounded-md transition ${
+                isMobileHome ? 'text-white hover:bg-white/10' : 'text-slate-800 hover:bg-slate-100'
+              }`}
               aria-label="Toggle menu"
             >
               {mobileOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}

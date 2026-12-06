@@ -11,6 +11,7 @@ import { GalleryTeamSection } from './components/GalleryTeamSection';
 import { ReviewsSection } from './components/ReviewsSection';
 import { ArticlesSection } from './components/ArticlesSection';
 import { LocationFooter } from './components/LocationFooter';
+import { ContactEnquirySection } from './components/ContactEnquirySection';
 import { CompareModal } from './components/CompareModal';
 import { EnquireModal } from './components/EnquireModal';
 import { TermsOfUsePage } from './components/TermsOfUsePage';
@@ -125,6 +126,7 @@ export function App() {
       case 'gallery':
         return <GalleryTeamSection lang={lang} />;
       case 'contact':
+        return <ContactEnquirySection lang={lang} />;
       case 'enquiry':
         return (
           <>
@@ -147,6 +149,7 @@ export function App() {
             <HeroCarousel
               lang={lang}
               selectedModel={selectedModel}
+              isHomePage
               onQuickSelectModel={setSelectedModel}
               onOpenTerms={() => navigateTo('terms-of-use')}
               onNavigate={navigateTo}

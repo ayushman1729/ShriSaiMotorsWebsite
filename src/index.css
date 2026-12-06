@@ -14,6 +14,10 @@
     font-family: "Plus Jakarta Sans", "Noto Sans Devanagari", "Inter", system-ui, sans-serif;
   }
 
+  .font-transducer {
+    font-family: "Transducer", "Plus Jakarta Sans", "Noto Sans Devanagari", "Inter", system-ui, sans-serif;
+  }
+
   .font-hero-tech {
     font-family: "Chakra Petch", "Noto Sans Devanagari", sans-serif;
   }
@@ -22,4 +26,47 @@
 .hero-grid-pattern {
   background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
   background-size: 24px 24px;
+}
+
+.help-section-motion {
+  --help-scroll-y: 42px;
+  transform: translate3d(0, var(--help-scroll-y), 0);
+  will-change: transform;
+}
+
+.help-content-motion {
+  transform:
+    perspective(1400px)
+    rotateX(var(--help-tilt-x, 0deg))
+    rotateY(var(--help-tilt-y, 0deg))
+    translate3d(var(--help-pointer-x, 0px), var(--help-pointer-y, 0px), 0);
+  transform-style: preserve-3d;
+  transition: transform 220ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.exchange-type-option,
+.exchange-action-button {
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .help-section-motion,
+  .help-content-motion {
+    transform: none;
+    transition: none;
+    will-change: auto;
+  }
+
+  .help-section-motion .group,
+  .help-section-motion .group svg {
+    transition: none;
+  }
+
+  .help-section-motion .group:hover {
+    transform: none;
+  }
+
+  .help-section-motion .group:hover svg {
+    transform: none;
+  }
 }

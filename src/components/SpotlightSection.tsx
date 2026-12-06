@@ -1,5 +1,5 @@
 ﻿import { useState } from 'react';
-import { ArrowRight, Zap, Shield, Gauge, MessageCircle } from 'lucide-react';
+import { Zap, Shield, Gauge, MessageCircle } from 'lucide-react';
 import { Language, buildWhatsAppUrl } from '../data/dealership';
 import { ImageWithSkeleton } from './ImageWithSkeleton';
 
@@ -179,10 +179,9 @@ export function SpotlightSection({ lang, onBookModel }: SpotlightSectionProps) {
               <button
                 type="button"
                 onClick={() => onBookModel(data.modelName)}
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-[#EE2326] hover:bg-red-700 text-white text-xs sm:text-sm font-bold uppercase tracking-wider transition cursor-pointer shadow-lg shadow-[#EE2326]/25"
+                className="inline-flex items-center justify-center border border-[#ED1C24] bg-white px-6 py-3 text-xs font-bold uppercase tracking-wider text-[#ED1C24] transition hover:bg-[#ED1C24] hover:text-white sm:text-sm cursor-pointer"
               >
                 {lang === 'en' ? 'Book Test Ride' : 'टेस्ट राइड बुक करें'}
-                <ArrowRight className="w-4 h-4" />
               </button>
 
               <a

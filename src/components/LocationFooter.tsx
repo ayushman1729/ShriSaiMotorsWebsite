@@ -485,10 +485,10 @@ export function LocationFooter({ lang, onNavigate, onOpenTerms }: LocationFooter
       </footer>
 
       {/* Sticky Mobile Bottom Bar */}
-      <div className="fixed bottom-0 inset-x-0 z-40 sm:hidden bg-white/95 backdrop-blur-md border-t border-slate-200 shadow-[0_-8px_24px_rgba(0,0,0,0.08)] grid grid-cols-4 pb-[env(safe-area-inset-bottom)]">
+      <div className="fixed bottom-0 inset-x-0 z-40 sm:hidden bg-black border-t border-white/10 shadow-[0_-8px_24px_rgba(0,0,0,0.3)] grid grid-cols-4 pb-[env(safe-area-inset-bottom)]">
         <a
           href={`tel:${DEALERSHIP.primaryTel}`}
-          className="flex flex-col items-center justify-center py-2.5 text-[11px] font-semibold text-slate-800 active:bg-slate-100 transition"
+          className="flex flex-col items-center justify-center py-2.5 text-[11px] font-semibold text-white active:bg-white/10 transition"
         >
           <Phone className="w-4 h-4 text-[#EE2326] mb-1" />
           {lang === 'en' ? 'Call' : 'कॉल'}
@@ -497,7 +497,7 @@ export function LocationFooter({ lang, onNavigate, onOpenTerms }: LocationFooter
           href={DEALERSHIP.googleMapsUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="flex flex-col items-center justify-center py-2.5 text-[11px] font-semibold text-slate-800 active:bg-slate-100 border-l border-slate-100 transition"
+          className="flex flex-col items-center justify-center py-2.5 text-[11px] font-semibold text-white active:bg-white/10 border-l border-white/10 transition"
         >
           <Navigation className="w-4 h-4 text-[#EE2326] mb-1" />
           {lang === 'en' ? 'Direction' : 'मैप'}
@@ -506,7 +506,7 @@ export function LocationFooter({ lang, onNavigate, onOpenTerms }: LocationFooter
           href={buildWhatsAppUrl('Namaste Shri Sai Motors, mujhe jankari chahiye.')}
           target="_blank"
           rel="noopener noreferrer"
-          className="flex flex-col items-center justify-center py-2.5 text-[11px] font-semibold text-emerald-700 active:bg-emerald-50 border-l border-slate-100 transition"
+          className="flex flex-col items-center justify-center py-2.5 text-[11px] font-semibold text-white active:bg-white/10 border-l border-white/10 transition"
         >
           <MessageCircle className="w-4 h-4 text-emerald-600 mb-1" />
           WhatsApp
@@ -519,7 +519,7 @@ export function LocationFooter({ lang, onNavigate, onOpenTerms }: LocationFooter
               onNavigate('enquiry');
             }
           }}
-          className="flex flex-col items-center justify-center py-2.5 text-[11px] font-bold bg-[#EE2326] active:bg-red-700 text-white transition"
+          className="flex flex-col items-center justify-center py-2.5 text-[11px] font-bold bg-black active:bg-white/10 border-l border-white/10 text-white transition"
         >
           <Bike className="w-4 h-4 mb-1" />
           {lang === 'en' ? 'Test Ride' : 'टेस्ट राइड'}
