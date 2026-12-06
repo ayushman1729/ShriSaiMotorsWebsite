@@ -188,6 +188,7 @@ export function App() {
         currentPage={currentPage}
         onNavigate={navigateTo}
         onToggleLang={toggleLang}
+        onOpenBookRide={() => handleOpenProductEnquiry('')}
       />
 
       <main className="flex-1">

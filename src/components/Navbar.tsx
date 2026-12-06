@@ -19,9 +19,16 @@ interface NavbarProps {
   currentPage: PageRoute;
   onNavigate: (page: PageRoute) => void;
   onToggleLang: () => void;
+  onOpenBookRide: () => void;
 }
 
-export function Navbar({ lang, currentPage, onNavigate, onToggleLang }: NavbarProps) {
+export function Navbar({
+  lang,
+  currentPage,
+  onNavigate,
+  onToggleLang,
+  onOpenBookRide,
+}: NavbarProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   const navLinks: { page: PageRoute; href: string; label: string }[] = [
@@ -32,6 +39,7 @@ export function Navbar({ lang, currentPage, onNavigate, onToggleLang }: NavbarPr
     { page: 'reviews', href: '#/reviews', label: lang === 'en' ? 'Reviews' : 'रिव्यूज़' },
     { page: 'articles', href: '#/articles', label: lang === 'en' ? 'Articles' : 'लेख' },
     { page: 'gallery', href: '#/gallery', label: lang === 'en' ? 'Gallery' : 'गैलरी' },
+    { page: 'contact', href: '#/contact', label: lang === 'en' ? 'Contact Us' : 'संपर्क करें' },
   ];
 
   return (
@@ -97,30 +105,16 @@ export function Navbar({ lang, currentPage, onNavigate, onToggleLang }: NavbarPr
               {lang === 'en' ? 'हिन्दी' : 'EN'}
             </button>
 
-            <a
-              href="#/enquiry"
-              onClick={(e) => {
-                e.preventDefault();
-                onNavigate('enquiry');
-              }}
-              className="inline-flex items-center justify-center px-3.5 sm:px-5 py-2 sm:py-2.5 bg-[#EE2326] hover:bg-red-700 text-white text-xs sm:text-[13px] font-semibold transition whitespace-nowrap"
+            <button
+              type="button"
+              onClick={onOpenBookRide}
+              className="inline-flex items-center justify-center px-3.5 sm:px-5 py-2 sm:py-2.5 bg-[#EE2326] hover:bg-red-700 text-white text-xs sm:text-[13px] font-semibold transition whitespace-nowrap cursor-pointer"
             >
               <span className="sm:hidden">{lang === 'en' ? 'Book Ride' : 'राइड बुक'}</span>
               <span className="hidden sm:inline">
                 {lang === 'en' ? 'Book a Ride' : 'राइड बुक करें'}
               </span>
-            </a>
-
-            <a
-              href="#/contact"
-              onClick={(e) => {
-                e.preventDefault();
-                onNavigate('contact');
-              }}
-              className="hidden sm:inline-flex items-center justify-center px-5 py-2.5 bg-[#EE2326] hover:bg-red-700 text-white text-[13px] font-semibold transition whitespace-nowrap"
-            >
-              {lang === 'en' ? 'Contact Us' : 'संपर्क करें'}
-            </a>
+            </button>
 
             <button
               type="button"
@@ -155,21 +149,6 @@ export function Navbar({ lang, currentPage, onNavigate, onToggleLang }: NavbarPr
               {link.label}
             </a>
           ))}
-          <a
-            href="#/contact"
-            onClick={(e) => {
-              e.preventDefault();
-              setMobileOpen(false);
-              onNavigate('contact');
-            }}
-            className={`block px-3 py-2.5 rounded-lg text-sm font-medium ${
-              currentPage === 'contact'
-                ? 'text-[#EE2326] bg-red-50'
-                : 'text-slate-800 hover:bg-red-50 hover:text-[#EE2326]'
-            }`}
-          >
-            {lang === 'en' ? 'Contact Us' : 'संपर्क करें'}
-          </a>
           <a
             href={`tel:${DEALERSHIP.primaryTel}`}
             className="flex items-center justify-center gap-2 w-full mt-2 py-2.5 rounded-lg bg-[#EE2326] text-white text-xs font-bold"
