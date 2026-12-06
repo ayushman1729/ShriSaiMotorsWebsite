@@ -33,6 +33,7 @@ export function HeroCarousel({ lang, selectedModel, onOpenTerms }: HeroCarouselP
   const [slideIndex, setSlideIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
   const [isMuted, setIsMuted] = useState(true);
+  const [isVideoReady, setIsVideoReady] = useState(false);
   const videoIframeRef = useRef<HTMLIFrameElement>(null);
   const [loadedSlides, setLoadedSlides] = useState<Record<string, boolean>>({});
   const [isOpenNow, setIsOpenNow] = useState<boolean>(isShowroomOpenIST);
@@ -113,7 +114,13 @@ export function HeroCarousel({ lang, selectedModel, onOpenTerms }: HeroCarouselP
     const fallback = setTimeout(() => {
       setLoadedSlides({ 'destini-hero': true, 'xpulse-hero': true, 'xtreme-160r-hero': true });
     }, 1500);
-    return () => clearTimeout(fallback);
+    const videoTimer = setTimeout(() => {
+      setIsVideoReady(true);
+    }, 2400);
+    return () => {
+      clearTimeout(fallback);
+      clearTimeout(videoTimer);
+    };
   }, []);
 
   useEffect(() => {
@@ -196,7 +203,9 @@ export function HeroCarousel({ lang, selectedModel, onOpenTerms }: HeroCarouselP
                       title={slide.alt}
                       src={`https://www.youtube.com/embed/${HERO_VIDEO.youtubeId}?autoplay=1&mute=1&loop=1&playlist=${HERO_VIDEO.youtubeId}&controls=0&modestbranding=1&rel=0&playsinline=1&iv_load_policy=3&cc_load_policy=0&disablekb=1&start=${HERO_VIDEO.start}&end=${HERO_VIDEO.end}&enablejsapi=1`}
                       allow="autoplay; encrypted-media; picture-in-picture"
-                      className="pointer-events-none relative z-10 top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full aspect-video min-h-full border-0"
+                      className={`pointer-events-none relative z-10 top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full aspect-video min-h-full border-0 transition-opacity duration-700 ${
+                        isVideoReady ? 'opacity-100' : 'opacity-0'
+                      }`}
                     />
                     <button
                       type="button"
