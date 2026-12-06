@@ -172,7 +172,7 @@ export function Navbar({
           ))}
           <a
             href={`tel:${DEALERSHIP.primaryTel}`}
-            className="flex items-center justify-center gap-2 w-full mt-2 py-2.5 rounded-lg bg-[#EE2326] text-white text-xs font-bold"
+            className="flex items-center justify-center gap-2 w-full mt-2 py-2.5 border border-[#EE2326] bg-white hover:bg-[#EE2326] text-[#EE2326] hover:text-white text-xs font-semibold uppercase tracking-wider transition"
           >
             <Phone className="w-4 h-4" />
             {lang === 'en' ? 'Call' : 'कॉल करें'} {DEALERSHIP.primaryPhone}
