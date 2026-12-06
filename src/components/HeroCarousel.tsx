@@ -29,6 +29,8 @@ function isShowroomOpenIST(): boolean {
 
 export function HeroCarousel({ lang, selectedModel, onOpenTerms }: HeroCarouselProps) {
   const [isMuted, setIsMuted] = useState(true);
+  const [showSoundBadge, setShowSoundBadge] = useState(true);
+  const hideBadgeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   const [isOpenNow, setIsOpenNow] = useState<boolean>(isShowroomOpenIST);
 
@@ -60,6 +62,13 @@ export function HeroCarousel({ lang, selectedModel, onOpenTerms }: HeroCarouselP
     if (videoRef.current) {
       videoRef.current.muted = nextMuted;
     }
+    setShowSoundBadge(true);
+    if (hideBadgeTimerRef.current) {
+      clearTimeout(hideBadgeTimerRef.current);
+    }
+    hideBadgeTimerRef.current = setTimeout(() => {
+      setShowSoundBadge(false);
+    }, 900);
   }
 
   function handleSubmit(e: FormEvent) {
@@ -87,7 +96,19 @@ export function HeroCarousel({ lang, selectedModel, onOpenTerms }: HeroCarouselP
 
       {/* 1. Single Crisp Hero Video Banner */}
       <div className="relative w-full overflow-hidden bg-black">
-        <div className="relative w-full aspect-[16/9] sm:aspect-auto sm:h-[500px] lg:h-[560px]">
+        <div
+          onClick={toggleMute}
+          role="button"
+          tabIndex={0}
+          onKeyDown={(e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              toggleMute();
+            }
+          }}
+          aria-label={isMuted ? 'Tap to unmute video' : 'Tap to mute video'}
+          className="relative w-full aspect-[16/9] sm:aspect-auto sm:h-[500px] lg:h-[560px] cursor-pointer select-none"
+        >
           <video
             ref={videoRef}
             src="/videos/hero-film.mp4"
@@ -99,24 +120,18 @@ export function HeroCarousel({ lang, selectedModel, onOpenTerms }: HeroCarouselP
             preload="auto"
             className="w-full h-full object-cover object-center"
           />
-          <button
-            type="button"
-            onClick={toggleMute}
-            aria-label={isMuted ? 'Unmute video' : 'Mute video'}
-            className="absolute bottom-4 left-1/2 -translate-x-1/2 z-20 inline-flex items-center gap-2 px-4 py-2 rounded-full bg-black/70 hover:bg-[#EE2326] text-white text-xs font-semibold border border-white/25 backdrop-blur-xs transition cursor-pointer"
+          <div
+            aria-hidden="true"
+            className={`pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-20 w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-black/35 backdrop-blur-xs text-white/95 shadow-[0_8px_30px_rgba(0,0,0,0.45)] flex items-center justify-center transition-all duration-300 ${
+              showSoundBadge ? 'opacity-100 scale-100' : 'opacity-0 scale-90'
+            }`}
           >
             {isMuted ? (
-              <>
-                <VolumeX className="w-4 h-4" />
-                <span>{lang === 'en' ? 'Tap for Sound' : 'आवाज़ चालू करें'}</span>
-              </>
+              <VolumeX className="w-7 h-7 sm:w-8 sm:h-8 drop-shadow" />
             ) : (
-              <>
-                <Volume2 className="w-4 h-4" />
-                <span>{lang === 'en' ? 'Mute Sound' : 'आवाज़ बंद करें'}</span>
-              </>
+              <Volume2 className="w-7 h-7 sm:w-8 sm:h-8 drop-shadow" />
             )}
-          </button>
+          </div>
         </div>
       </div>
 
