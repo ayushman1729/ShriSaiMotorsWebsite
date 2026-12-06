@@ -33,8 +33,7 @@ export function HeroCarousel({ lang, selectedModel, onOpenTerms }: HeroCarouselP
   const [slideIndex, setSlideIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
   const [isMuted, setIsMuted] = useState(true);
-  const [isVideoReady, setIsVideoReady] = useState(false);
-  const videoIframeRef = useRef<HTMLIFrameElement>(null);
+  const videoRef = useRef<HTMLVideoElement>(null);
   const [loadedSlides, setLoadedSlides] = useState<Record<string, boolean>>({});
   const [isOpenNow, setIsOpenNow] = useState<boolean>(isShowroomOpenIST);
 
@@ -60,16 +59,9 @@ export function HeroCarousel({ lang, selectedModel, onOpenTerms }: HeroCarouselP
     }
   }, [selectedModel]);
 
-  const HERO_VIDEO = {
-    id: 'hero-video-film',
-    youtubeId: 'lQhlzc2gWTY',
-    start: 45,
-    end: 85,
-  };
-
   const slides = [
     {
-      id: HERO_VIDEO.id,
+      id: 'hero-video-film',
       type: 'video' as const,
       alt: 'Hero MotoCorp Campaign Film — Shri Sai Motors',
       image: '/images/hero-destini-banner.jpg',
@@ -114,13 +106,7 @@ export function HeroCarousel({ lang, selectedModel, onOpenTerms }: HeroCarouselP
     const fallback = setTimeout(() => {
       setLoadedSlides({ 'destini-hero': true, 'xpulse-hero': true, 'xtreme-160r-hero': true });
     }, 1500);
-    const videoTimer = setTimeout(() => {
-      setIsVideoReady(true);
-    }, 2400);
-    return () => {
-      clearTimeout(fallback);
-      clearTimeout(videoTimer);
-    };
+    return () => clearTimeout(fallback);
   }, []);
 
   useEffect(() => {
@@ -134,14 +120,9 @@ export function HeroCarousel({ lang, selectedModel, onOpenTerms }: HeroCarouselP
   function toggleMute() {
     const nextMuted = !isMuted;
     setIsMuted(nextMuted);
-    videoIframeRef.current?.contentWindow?.postMessage(
-      JSON.stringify({
-        event: 'command',
-        func: nextMuted ? 'mute' : 'unMute',
-        args: [],
-      }),
-      '*'
-    );
+    if (videoRef.current) {
+      videoRef.current.muted = nextMuted;
+    }
   }
 
   function handleSubmit(e: FormEvent) {
@@ -192,20 +173,16 @@ export function HeroCarousel({ lang, selectedModel, onOpenTerms }: HeroCarouselP
               >
                 {slide.type === 'video' ? (
                   <div className="relative w-full h-full overflow-hidden bg-black">
-                    {/* Instant Poster while YouTube buffers */}
-                    <img
-                      src={slide.image}
-                      alt={slide.alt}
-                      className="absolute inset-0 w-full h-full object-cover object-center"
-                    />
-                    <iframe
-                      ref={videoIframeRef}
-                      title={slide.alt}
-                      src={`https://www.youtube.com/embed/${HERO_VIDEO.youtubeId}?autoplay=1&mute=1&loop=1&playlist=${HERO_VIDEO.youtubeId}&controls=0&modestbranding=1&rel=0&playsinline=1&iv_load_policy=3&cc_load_policy=0&disablekb=1&start=${HERO_VIDEO.start}&end=${HERO_VIDEO.end}&enablejsapi=1`}
-                      allow="autoplay; encrypted-media; picture-in-picture"
-                      className={`pointer-events-none relative z-10 top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full aspect-video min-h-full border-0 transition-opacity duration-700 ${
-                        isVideoReady ? 'opacity-100' : 'opacity-0'
-                      }`}
+                    <video
+                      ref={videoRef}
+                      src="/videos/hero-film.mp4"
+                      poster={slide.image}
+                      autoPlay
+                      muted={isMuted}
+                      loop
+                      playsInline
+                      preload="auto"
+                      className="w-full h-full object-cover object-center"
                     />
                     <button
                       type="button"
