@@ -16,6 +16,7 @@ import { ImageWithSkeleton } from './ImageWithSkeleton';
 interface ServicesOffersSectionProps {
   lang: Language;
   onOpenEnquiry?: (modelName?: string) => void;
+  showOnlyOffers?: boolean;
 }
 
 function ServiceIcon({ icon }: { icon: string }) {
@@ -36,7 +37,11 @@ function ServiceIcon({ icon }: { icon: string }) {
   }
 }
 
-export function ServicesOffersSection({ lang, onOpenEnquiry }: ServicesOffersSectionProps) {
+export function ServicesOffersSection({
+  lang,
+  onOpenEnquiry,
+  showOnlyOffers = false,
+}: ServicesOffersSectionProps) {
   return (
     <>
       {/* Special Hero Programs */}
@@ -186,6 +191,7 @@ export function ServicesOffersSection({ lang, onOpenEnquiry }: ServicesOffersSec
       </section>
 
       {/* Dealer Services & Payment Methods */}
+      {!showOnlyOffers && (
       <section id="services" className="py-14 bg-white border-t border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="mb-8">
@@ -318,6 +324,7 @@ export function ServicesOffersSection({ lang, onOpenEnquiry }: ServicesOffersSec
           </div>
         </div>
       </section>
+      )}
     </>
   );
 }

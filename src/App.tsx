@@ -154,6 +154,11 @@ export function App() {
               onOpenTerms={() => navigateTo('terms-of-use')}
               onNavigate={navigateTo}
             />
+            <ServicesOffersSection
+              lang={lang}
+              showOnlyOffers
+              onOpenEnquiry={(model) => handleOpenProductEnquiry(model ?? '')}
+            />
             <HomeHighlights lang={lang} onNavigate={navigateTo} />
             <SpotlightSection lang={lang} onBookModel={handleOpenProductEnquiry} />
             <ProductsSection

@@ -249,7 +249,7 @@ export function HeroCarousel({
           content.style.removeProperty('--help-pointer-x');
           content.style.removeProperty('--help-pointer-y');
         }}
-        className="help-section-motion relative z-20 -mt-10 bg-black text-white pb-24 sm:pb-12 [clip-path:polygon(0_0,35%_0,55%_40px,100%_40px,100%_100%,0_100%)] lg:-mt-16 lg:pt-5 lg:[clip-path:polygon(0_0,35%_0,41%_52px,100%_52px,100%_100%,0_100%)]"
+        className="help-section-motion relative z-20 mt-0 bg-black text-white pb-24 sm:pb-12 [clip-path:polygon(0_0,35%_0,55%_40px,100%_40px,100%_100%,0_100%)] lg:-mt-16 lg:pt-5 lg:[clip-path:polygon(0_0,35%_0,41%_52px,100%_52px,100%_100%,0_100%)]"
       >
         <div ref={helpContentRef} className="help-content-motion max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-[52px] lg:pt-2">
           <p className="font-hero-tech mb-8 text-[19px] font-medium text-white sm:mb-9">
@@ -330,7 +330,8 @@ export function HeroCarousel({
         onClose={() => setIsTestRideModalOpen(false)}
       />
 
-      {/* 2. Exact Official Two-Column Cards Below Banner */}
+      {/* 2. Exact Official Two-Column Cards Below Banner (hidden on Home, shown on Enquiry page) */}
+      {!isHomePage && (
       <div id="enquiry" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
         <div className="grid lg:grid-cols-12 gap-6 items-stretch">
           {/* Left Card: SHRI SAI MOTORS - HERO MOTOCORP */}
@@ -628,6 +629,7 @@ export function HeroCarousel({
           </div>
         </div>
       </div>
+      )}
     </section>
   );
 }
