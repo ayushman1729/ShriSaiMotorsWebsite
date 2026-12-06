@@ -7,11 +7,11 @@
 
 @layer base {
   body {
-    font-family: "Inter", "Noto Sans Devanagari", system-ui, -apple-system, sans-serif;
+    font-family: "Transducer", "Chakra Petch", "Plus Jakarta Sans", "Noto Sans Devanagari", "Inter", system-ui, -apple-system, sans-serif;
   }
 
   h1, h2, h3, h4, .font-display {
-    font-family: "Plus Jakarta Sans", "Noto Sans Devanagari", "Inter", system-ui, sans-serif;
+    font-family: "Transducer", "Chakra Petch", "Plus Jakarta Sans", "Noto Sans Devanagari", "Inter", system-ui, sans-serif;
   }
 
   .font-transducer {
@@ -19,7 +19,7 @@
   }
 
   .font-hero-tech {
-    font-family: "Chakra Petch", "Noto Sans Devanagari", sans-serif;
+    font-family: "Transducer", "Chakra Petch", "Plus Jakarta Sans", "Noto Sans Devanagari", "Inter", system-ui, sans-serif;
   }
 }
 
