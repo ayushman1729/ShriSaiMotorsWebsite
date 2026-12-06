@@ -74,6 +74,13 @@ export function HeroCarousel({ lang, selectedModel, onOpenTerms }: HeroCarouselP
   ];
 
   useEffect(() => {
+    const fallback = setTimeout(() => {
+      setLoadedSlides({ 'destini-hero': true, 'xpulse-hero': true, 'xtreme-160r-hero': true });
+    }, 1500);
+    return () => clearTimeout(fallback);
+  }, []);
+
+  useEffect(() => {
     if (isPaused) return;
     const timer = setInterval(() => {
       setSlideIndex((prev) => (prev + 1) % slides.length);

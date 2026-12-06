@@ -1,27 +1,40 @@
-import { useState, ImgHTMLAttributes } from 'react';
+import { useState, useEffect, useRef, ImgHTMLAttributes } from 'react';
 
 interface ImageWithSkeletonProps extends ImgHTMLAttributes<HTMLImageElement> {
+  wrapperClassName?: string;
   skeletonClassName?: string;
 }
 
 export function ImageWithSkeleton({
   className = '',
+  wrapperClassName = 'relative w-full h-full',
   skeletonClassName = 'bg-slate-200/80',
   onLoad,
   onError,
+  src,
   ...props
 }: ImageWithSkeletonProps) {
   const [loaded, setLoaded] = useState(false);
+  const imgRef = useRef<HTMLImageElement>(null);
+
+  useEffect(() => {
+    setLoaded(false);
+    if (imgRef.current?.complete && imgRef.current.naturalWidth > 0) {
+      setLoaded(true);
+    }
+  }, [src]);
 
   return (
-    <div className="relative w-full h-full">
+    <div className={wrapperClassName}>
       {!loaded && (
         <div
           aria-hidden="true"
-          className={`absolute inset-0 animate-pulse rounded ${skeletonClassName}`}
+          className={`absolute inset-0 animate-pulse ${skeletonClassName}`}
         />
       )}
       <img
+        ref={imgRef}
+        src={src}
         {...props}
         onLoad={(e) => {
           setLoaded(true);

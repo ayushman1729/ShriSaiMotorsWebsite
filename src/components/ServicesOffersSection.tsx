@@ -59,8 +59,9 @@ export function ServicesOffersSection({ lang, onOpenEnquiry }: ServicesOffersSec
               <ImageWithSkeleton
                 src="/images/offer-goodlife.jpg"
                 alt="Hero Goodlife Benefits"
+                wrapperClassName="absolute inset-0"
                 skeletonClassName="bg-slate-800"
-                className="absolute inset-0 h-full w-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
+                className="h-full w-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black via-black/70 via-35% to-transparent" />
               <div className="absolute inset-x-0 bottom-0 p-7 sm:p-8 text-white">
@@ -89,8 +90,9 @@ export function ServicesOffersSection({ lang, onOpenEnquiry }: ServicesOffersSec
                 <ImageWithSkeleton
                   src="/images/offer-finance.jpg"
                   alt="Easy Finance"
+                  wrapperClassName="absolute inset-0"
                   skeletonClassName="bg-slate-800"
-                  className="absolute inset-0 h-full w-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-105"
+                  className="h-full w-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-105"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/55 via-45% to-transparent" />
                 <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 p-6 text-white">
@@ -117,8 +119,9 @@ export function ServicesOffersSection({ lang, onOpenEnquiry }: ServicesOffersSec
                 <ImageWithSkeleton
                   src="/images/offer-corporate.jpg"
                   alt="Special Corporate Benefits"
+                  wrapperClassName="absolute inset-0"
                   skeletonClassName="bg-slate-800"
-                  className="absolute inset-0 h-full w-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
+                  className="h-full w-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/55 via-45% to-transparent" />
                 <div className="absolute inset-x-0 bottom-0 p-6 text-white">
@@ -158,8 +161,9 @@ export function ServicesOffersSection({ lang, onOpenEnquiry }: ServicesOffersSec
               <ImageWithSkeleton
                 src="/images/offer-gurudakshina.jpg"
                 alt="Gurudakshina Offer"
+                wrapperClassName="absolute inset-0"
                 skeletonClassName="bg-slate-800"
-                className="absolute inset-0 h-full w-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-105"
+                className="h-full w-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-105"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black via-black/70 via-35% to-transparent" />
               <div className="absolute inset-x-0 bottom-0 p-7 sm:p-8 text-white">
