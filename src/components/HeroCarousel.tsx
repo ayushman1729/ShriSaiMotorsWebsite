@@ -1,7 +1,5 @@
 ﻿import { useState, useEffect, useRef, FormEvent } from 'react';
 import {
-  ChevronLeft,
-  ChevronRight,
   MapPin,
   Flag,
   Phone,
@@ -30,11 +28,8 @@ function isShowroomOpenIST(): boolean {
 }
 
 export function HeroCarousel({ lang, selectedModel, onOpenTerms }: HeroCarouselProps) {
-  const [slideIndex, setSlideIndex] = useState(0);
-  const [isPaused, setIsPaused] = useState(false);
   const [isMuted, setIsMuted] = useState(true);
   const videoRef = useRef<HTMLVideoElement>(null);
-  const [loadedSlides, setLoadedSlides] = useState<Record<string, boolean>>({});
   const [isOpenNow, setIsOpenNow] = useState<boolean>(isShowroomOpenIST);
 
   useEffect(() => {
@@ -58,64 +53,6 @@ export function HeroCarousel({ lang, selectedModel, onOpenTerms }: HeroCarouselP
       setModelOrService(selectedModel);
     }
   }, [selectedModel]);
-
-  const slides = [
-    {
-      id: 'hero-video-film',
-      type: 'video' as const,
-      alt: 'Hero MotoCorp Campaign Film — Shri Sai Motors',
-      image: '/images/hero-destini-banner.jpg',
-      mobileImage: '/images/hero-destini-mobile.jpg',
-      fallbackImage: '/images/hero-destini-mobile.jpg',
-      bgClass: 'bg-black',
-      imgClass: 'object-cover object-center',
-    },
-    {
-      id: 'destini-hero',
-      type: 'full-bleed' as const,
-      alt: 'Hero Destini — Hero Ka Scooter, Scooter Ka Hero',
-      image: '/images/hero-destini-banner.jpg',
-      mobileImage: '/images/hero-destini-mobile.jpg',
-      fallbackImage: '/images/hero-destini-mobile.jpg',
-      bgClass: 'bg-slate-950',
-      imgClass: 'object-cover object-center',
-    },
-    {
-      id: 'xpulse-hero',
-      type: 'contain' as const,
-      alt: 'Hero XPulse 200 4V — Adventure Unlimited, Make New Tracks',
-      image: '/images/hero-xpulse-banner.jpg',
-      mobileImage: '/images/hero-xpulse-banner.jpg',
-      fallbackImage: '/images/hero-xpulse-banner.jpg',
-      bgClass: 'bg-white',
-      imgClass: 'object-contain object-center',
-    },
-    {
-      id: 'xtreme-160r-hero',
-      type: 'full-bleed' as const,
-      alt: 'Hero Xtreme 160R — The Streets Have A New G.O.A.T.',
-      image: '/images/hero-xtreme160r-banner.jpg',
-      mobileImage: '/images/hero-xtreme160r-banner.jpg',
-      fallbackImage: '/images/bike-sport.jpg',
-      bgClass: 'bg-[#07080A]',
-      imgClass: 'object-cover object-center',
-    },
-  ];
-
-  useEffect(() => {
-    const fallback = setTimeout(() => {
-      setLoadedSlides({ 'destini-hero': true, 'xpulse-hero': true, 'xtreme-160r-hero': true });
-    }, 1500);
-    return () => clearTimeout(fallback);
-  }, []);
-
-  useEffect(() => {
-    if (isPaused || slideIndex === 0) return;
-    const timer = setInterval(() => {
-      setSlideIndex((prev) => (prev + 1) % slides.length);
-    }, 4000);
-    return () => clearInterval(timer);
-  }, [isPaused, slideIndex, slides.length]);
 
   function toggleMute() {
     const nextMuted = !isMuted;
@@ -148,115 +85,32 @@ export function HeroCarousel({ lang, selectedModel, onOpenTerms }: HeroCarouselP
         Shri Sai Motors — Hero MotoCorp Authorized Dealership &amp; Service Center, Mahuadih, Deoria
       </h1>
 
-      {/* 1. Calm, Smooth Crossfade Hero Banner Carousel (3s Auto-Advance) */}
-      <div
-        className="relative w-full overflow-hidden bg-slate-950"
-        onMouseEnter={() => setIsPaused(true)}
-        onMouseLeave={() => setIsPaused(false)}
-      >
-        <div
-          className={`relative w-full transition-all duration-500 ${
-            slideIndex === 0
-              ? 'aspect-[16/9] sm:aspect-auto sm:h-[500px] lg:h-[560px]'
-              : 'aspect-[16/10] sm:aspect-[2880/760] max-h-[460px]'
-          }`}
-        >
-          {slides.map((slide, idx) => {
-            const isActive = idx === slideIndex;
-            return (
-              <div
-                key={slide.id}
-                aria-hidden={!isActive}
-                className={`absolute inset-0 w-full h-full transition-opacity duration-1000 ease-in-out ${
-                  slide.bgClass
-                } ${isActive ? 'opacity-100 z-10' : 'opacity-0 z-0 pointer-events-none'}`}
-              >
-                {slide.type === 'video' ? (
-                  <div className="relative w-full h-full overflow-hidden bg-black">
-                    <video
-                      ref={videoRef}
-                      src="/videos/hero-film.mp4"
-                      poster={slide.image}
-                      autoPlay
-                      muted={isMuted}
-                      loop
-                      playsInline
-                      preload="auto"
-                      className="w-full h-full object-cover object-center"
-                    />
-                    <button
-                      type="button"
-                      onClick={toggleMute}
-                      aria-label={isMuted ? 'Unmute video' : 'Mute video'}
-                      className="absolute bottom-3 right-3 z-20 w-9 h-9 rounded-full bg-black/65 hover:bg-[#EE2326] text-white flex items-center justify-center border border-white/20 transition cursor-pointer"
-                    >
-                      {isMuted ? (
-                        <VolumeX className="w-4 h-4" />
-                      ) : (
-                        <Volume2 className="w-4 h-4" />
-                      )}
-                    </button>
-                  </div>
-                ) : (
-                  <picture className="w-full h-full block relative">
-                    {!loadedSlides[slide.id] && (
-                      <div
-                        aria-hidden="true"
-                        className="absolute inset-0 bg-slate-800 animate-pulse"
-                      />
-                    )}
-                    <source media="(max-width: 639px)" srcSet={slide.mobileImage} />
-                    <img
-                      src={slide.image}
-                      onLoad={() =>
-                        setLoadedSlides((prev) => ({ ...prev, [slide.id]: true }))
-                      }
-                      onError={(e) => {
-                        e.currentTarget.src = slide.fallbackImage;
-                        setLoadedSlides((prev) => ({ ...prev, [slide.id]: true }));
-                      }}
-                      alt={slide.alt}
-                      className={`w-full h-full ${slide.imgClass} transition-opacity duration-300 ${
-                        loadedSlides[slide.id] ? 'opacity-100' : 'opacity-0'
-                      }`}
-                    />
-                  </picture>
-                )}
-              </div>
-            );
-          })}
-        </div>
-
-        {/* Left / Right Subtle Carousel Arrows */}
-        <button
-          type="button"
-          onClick={() => setSlideIndex((prev) => (prev - 1 + slides.length) % slides.length)}
-          className="absolute left-3 top-1/2 -translate-y-1/2 z-20 w-8 h-8 rounded-full bg-black/45 hover:bg-[#EE2326] text-white flex items-center justify-center transition cursor-pointer"
-          aria-label="Previous banner"
-        >
-          <ChevronLeft className="w-4 h-4" />
-        </button>
-        <button
-          type="button"
-          onClick={() => setSlideIndex((prev) => (prev + 1) % slides.length)}
-          className="absolute right-3 top-1/2 -translate-y-1/2 z-20 w-8 h-8 rounded-full bg-black/45 hover:bg-[#EE2326] text-white flex items-center justify-center transition cursor-pointer"
-          aria-label="Next banner"
-        >
-          <ChevronRight className="w-4 h-4" />
-        </button>
-
-        <div className="absolute bottom-3 left-1/2 -translate-x-1/2 z-20 flex items-center gap-1.5">
-          {slides.map((s, idx) => (
-            <button
-              key={s.id}
-              type="button"
-              onClick={() => setSlideIndex(idx)}
-              className={`h-1.5 rounded-full transition-all cursor-pointer ${
-                idx === slideIndex ? 'w-6 bg-[#EE2326]' : 'w-2 bg-slate-400/70'
-              }`}
-              aria-label={`Banner ${idx + 1}`}
-            />
-          ))}
+      {/* 1. Single Crisp Hero Video Banner */}
+      <div className="relative w-full overflow-hidden bg-black">
+        <div className="relative w-full aspect-[16/9] sm:aspect-auto sm:h-[500px] lg:h-[560px]">
+          <video
+            ref={videoRef}
+            src="/videos/hero-film.mp4"
+            poster="/images/hero-destini-banner.jpg"
+            autoPlay
+            muted={isMuted}
+            loop
+            playsInline
+            preload="auto"
+            className="w-full h-full object-cover object-center"
+          />
+          <button
+            type="button"
+            onClick={toggleMute}
+            aria-label={isMuted ? 'Unmute video' : 'Mute video'}
+            className="absolute bottom-4 right-4 z-20 w-9 h-9 rounded-full bg-black/65 hover:bg-[#EE2326] text-white flex items-center justify-center border border-white/20 transition cursor-pointer"
+          >
+            {isMuted ? (
+              <VolumeX className="w-4 h-4" />
+            ) : (
+              <Volume2 className="w-4 h-4" />
+            )}
+          </button>
         </div>
       </div>
 
