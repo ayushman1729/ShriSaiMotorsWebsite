@@ -133,6 +133,7 @@ export function App() {
               selectedModel={selectedModel}
               onQuickSelectModel={setSelectedModel}
               onOpenTerms={() => navigateTo('terms-of-use')}
+              onNavigate={navigateTo}
             />
             <EmiBookingHub lang={lang} selectedModel={selectedModel} />
           </>
@@ -148,6 +149,7 @@ export function App() {
               selectedModel={selectedModel}
               onQuickSelectModel={setSelectedModel}
               onOpenTerms={() => navigateTo('terms-of-use')}
+              onNavigate={navigateTo}
             />
             <HomeHighlights lang={lang} onNavigate={navigateTo} />
             <SpotlightSection lang={lang} onBookModel={handleOpenProductEnquiry} />

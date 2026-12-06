@@ -10,14 +10,21 @@ import {
   CheckCircle2,
   Volume2,
   VolumeX,
+  RefreshCw,
+  ClipboardList,
+  Wallet,
+  Headphones,
+  ArrowUpRight,
 } from 'lucide-react';
 import { BIKES_CATALOG, DEALERSHIP, Language, buildWhatsAppUrl } from '../data/dealership';
+import type { PageRoute } from './Navbar';
 
 interface HeroCarouselProps {
   lang: Language;
   selectedModel: string;
   onQuickSelectModel: (modelName: string) => void;
   onOpenTerms: () => void;
+  onNavigate?: (page: PageRoute) => void;
 }
 
 function isShowroomOpenIST(): boolean {
@@ -27,7 +34,12 @@ function isShowroomOpenIST(): boolean {
   return dayMinutes >= 9 * 60 && dayMinutes < 18 * 60;
 }
 
-export function HeroCarousel({ lang, selectedModel, onOpenTerms }: HeroCarouselProps) {
+export function HeroCarousel({
+  lang,
+  selectedModel,
+  onOpenTerms,
+  onNavigate,
+}: HeroCarouselProps) {
   const [isMuted, setIsMuted] = useState(true);
   const [showSoundBadge, setShowSoundBadge] = useState(true);
   const hideBadgeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -148,6 +160,96 @@ export function HeroCarousel({ lang, selectedModel, onOpenTerms }: HeroCarouselP
               <Volume2 className="w-4 h-4" />
             )}
           </button>
+        </div>
+      </div>
+
+      {/* 1.5 Hero MotoCorp Style Black "HOW CAN WE HELP YOU?" Bar */}
+      <div className="bg-black text-white border-y border-white/10">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-7">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+            <h2 className="font-display text-base sm:text-lg font-extrabold uppercase tracking-[0.14em] text-white">
+              {lang === 'en' ? 'HOW CAN WE HELP YOU?' : 'हम आपकी क्या मदद कर सकते हैं?'}
+            </h2>
+            <span className="text-[11px] font-semibold uppercase tracking-widest text-[#EE2326]">
+              {lang === 'en' ? 'Quick Showroom Actions' : 'तुरंत शोरूम सेवाएं'}
+            </span>
+          </div>
+
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+            {[
+              {
+                id: 'exchange',
+                icon: RefreshCw,
+                title: lang === 'en' ? 'Exchange' : 'बाइक एक्सचेंज',
+                sub: lang === 'en' ? 'Get best value for old bike' : 'पुरानी बाइक की सही कीमत',
+                onClick: () => {
+                  setModelOrService('Bike Exchange Valuation');
+                  document.getElementById('enquiry')?.scrollIntoView({ behavior: 'smooth' });
+                },
+              },
+              {
+                id: 'enquiry',
+                icon: ClipboardList,
+                title: lang === 'en' ? 'Enquiry' : 'नई बाइक पूछताछ',
+                sub: lang === 'en' ? 'On-road price & test ride' : 'ऑन-रोड कीमत व टेस्ट राइड',
+                onClick: () => {
+                  document.getElementById('enquiry')?.scrollIntoView({ behavior: 'smooth' });
+                },
+              },
+              {
+                id: 'finance',
+                icon: Wallet,
+                title: lang === 'en' ? 'Finance' : 'आसान फाइनेंस',
+                sub: lang === 'en' ? 'Low down-payment & EMI' : 'कम डाउन पेमेंट व EMI',
+                onClick: () => {
+                  setModelOrService('Two-Wheeler Finance / EMI');
+                  if (onNavigate) {
+                    onNavigate('enquiry');
+                  } else {
+                    document.getElementById('enquiry')?.scrollIntoView({ behavior: 'smooth' });
+                  }
+                },
+              },
+              {
+                id: 'support',
+                icon: Headphones,
+                title: lang === 'en' ? 'Help & Support' : 'सहायता व सर्विस',
+                sub: lang === 'en' ? 'Service, parts & showroom care' : 'सर्विस, पार्ट्स व मदद',
+                onClick: () => {
+                  if (onNavigate) {
+                    onNavigate('contact');
+                  } else {
+                    document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
+                  }
+                },
+              },
+            ].map((item) => {
+              const Icon = item.icon;
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={item.onClick}
+                  className="group bg-white/[0.05] hover:bg-white/[0.1] border border-white/15 hover:border-[#EE2326] p-4 sm:p-5 text-left flex items-center justify-between gap-3 transition cursor-pointer"
+                >
+                  <div className="flex items-center gap-3.5 min-w-0">
+                    <div className="w-10 h-10 bg-[#EE2326]/15 border border-[#EE2326]/30 text-[#EE2326] flex items-center justify-center shrink-0">
+                      <Icon className="w-5 h-5" />
+                    </div>
+                    <div className="min-w-0">
+                      <div className="font-display text-sm sm:text-base font-bold text-white truncate">
+                        {item.title}
+                      </div>
+                      <div className="text-[11px] sm:text-xs text-slate-400 truncate mt-0.5">
+                        {item.sub}
+                      </div>
+                    </div>
+                  </div>
+                  <ArrowUpRight className="w-4 h-4 text-[#EE2326] shrink-0 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                </button>
+              );
+            })}
+          </div>
         </div>
       </div>
 
@@ -336,6 +438,12 @@ export function HeroCarousel({ lang, selectedModel, onOpenTerms }: HeroCarouselP
                         {bike.name}
                       </option>
                     ))}
+                    <option value="Bike Exchange Valuation">
+                      Bike Exchange Valuation
+                    </option>
+                    <option value="Two-Wheeler Finance / EMI">
+                      Two-Wheeler Finance / EMI
+                    </option>
                     <option value="5–10 Min Bike Insurance Renewal">
                       5–10 Min Bike Insurance Renewal
                     </option>
