@@ -132,6 +132,22 @@ export function HeroCarousel({ lang, selectedModel, onOpenTerms }: HeroCarouselP
               <Volume2 className="w-7 h-7 sm:w-8 sm:h-8 drop-shadow" />
             )}
           </div>
+          {/* Always-visible subtle corner speaker toggle */}
+          <button
+            type="button"
+            onClick={(e) => {
+              e.stopPropagation();
+              toggleMute();
+            }}
+            aria-label={isMuted ? 'Unmute video' : 'Mute video'}
+            className="absolute bottom-4 right-4 z-20 w-10 h-10 rounded-full bg-black/55 hover:bg-[#EE2326] text-white flex items-center justify-center border border-white/25 backdrop-blur-xs shadow-lg transition cursor-pointer"
+          >
+            {isMuted ? (
+              <VolumeX className="w-4 h-4" />
+            ) : (
+              <Volume2 className="w-4 h-4" />
+            )}
+          </button>
         </div>
       </div>
 
