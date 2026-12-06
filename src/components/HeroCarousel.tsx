@@ -117,7 +117,7 @@ export function HeroCarousel({
             }
           }}
           aria-label={isMuted ? 'Tap to unmute video' : 'Tap to mute video'}
-          className="relative w-full aspect-[16/9] sm:aspect-auto sm:h-[500px] lg:h-[560px] cursor-pointer select-none"
+          className="relative w-full aspect-[16/9] sm:aspect-auto sm:h-[540px] lg:h-[calc(100vh-120px)] lg:min-h-[540px] lg:max-h-[680px] cursor-pointer select-none"
         >
           <video
             ref={videoRef}
@@ -150,7 +150,7 @@ export function HeroCarousel({
               toggleMute();
             }}
             aria-label={isMuted ? 'Unmute video' : 'Mute video'}
-            className="absolute bottom-4 right-4 z-20 w-10 h-10 rounded-full bg-black/55 hover:bg-[#EE2326] text-white flex items-center justify-center border border-white/25 backdrop-blur-xs shadow-lg transition cursor-pointer"
+            className="absolute bottom-4 lg:bottom-16 right-4 z-20 w-10 h-10 rounded-full bg-black/55 hover:bg-[#EE2326] text-white flex items-center justify-center border border-white/25 backdrop-blur-xs shadow-lg transition cursor-pointer"
           >
             {isMuted ? (
               <VolumeX className="w-4 h-4" />
@@ -162,9 +162,9 @@ export function HeroCarousel({
       </div>
 
       {/* 1.5 Official Hero MotoCorp Style "How can we help you?" Overlapping Black Section */}
-      <div className="relative z-20 bg-black text-white lg:-mt-14 lg:pt-6 pb-10 sm:pb-12 lg:[clip-path:polygon(0_0,35%_0,41%_56px,100%_56px,100%_100%,0_100%)]">
+      <div className="relative z-20 bg-black text-white lg:-mt-12 lg:pt-5 pb-10 sm:pb-12 lg:[clip-path:polygon(0_0,35%_0,41%_52px,100%_52px,100%_100%,0_100%)]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 lg:pt-2">
-          <p className="font-hero-tech text-[19px] font-medium text-white mb-6 sm:mb-8">
+          <p className="font-hero-tech text-[19px] font-medium text-white mb-8 sm:mb-9">
             {lang === 'en' ? 'How can we help you?' : 'हम आपकी क्या मदद कर सकते हैं?'}
           </p>
 
