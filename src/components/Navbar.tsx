@@ -46,7 +46,7 @@ export function Navbar({
 
   return (
     <header
-      className={`z-50 ${
+      className={`font-hero-tech z-50 ${
         currentPage === 'home'
           ? `absolute inset-x-0 top-0 ${
               mobileOpen ? 'bg-white border-b border-slate-200' : 'bg-transparent'
@@ -74,7 +74,7 @@ export function Navbar({
               }`}
             />
             <span
-              className={`font-display text-[10px] sm:text-[11px] font-extrabold uppercase tracking-[0.14em] leading-none mt-1 ${
+              className={`font-hero-tech text-[10px] sm:text-[11px] font-extrabold uppercase tracking-[0.14em] leading-none mt-1 ${
                 isTransparentMobileHeader ? 'text-white md:text-slate-900' : 'text-slate-900'
               }`}
             >
