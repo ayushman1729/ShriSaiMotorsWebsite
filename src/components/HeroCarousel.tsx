@@ -169,7 +169,7 @@ export function HeroCarousel({ lang, selectedModel, onOpenTerms }: HeroCarouselP
         <div
           className={`relative w-full transition-all duration-500 ${
             slideIndex === 0
-              ? 'aspect-[16/9] sm:aspect-auto sm:h-[calc(100vh-76px)] sm:min-h-[540px] sm:max-h-[820px]'
+              ? 'aspect-[16/9] sm:aspect-auto sm:h-[500px] lg:h-[560px]'
               : 'aspect-[16/10] sm:aspect-[2880/760] max-h-[460px]'
           }`}
         >
@@ -185,12 +185,18 @@ export function HeroCarousel({ lang, selectedModel, onOpenTerms }: HeroCarouselP
               >
                 {slide.type === 'video' ? (
                   <div className="relative w-full h-full overflow-hidden bg-black">
+                    {/* Instant Poster while YouTube buffers */}
+                    <img
+                      src={slide.image}
+                      alt={slide.alt}
+                      className="absolute inset-0 w-full h-full object-cover object-center"
+                    />
                     <iframe
                       ref={videoIframeRef}
                       title={slide.alt}
-                      src={`https://www.youtube.com/embed/${HERO_VIDEO.youtubeId}?autoplay=1&mute=1&loop=1&playlist=${HERO_VIDEO.youtubeId}&controls=0&modestbranding=1&rel=0&playsinline=1&iv_load_policy=3&disablekb=1&start=${HERO_VIDEO.start}&end=${HERO_VIDEO.end}&enablejsapi=1`}
+                      src={`https://www.youtube.com/embed/${HERO_VIDEO.youtubeId}?autoplay=1&mute=1&loop=1&playlist=${HERO_VIDEO.youtubeId}&controls=0&modestbranding=1&rel=0&playsinline=1&iv_load_policy=3&cc_load_policy=0&disablekb=1&start=${HERO_VIDEO.start}&end=${HERO_VIDEO.end}&enablejsapi=1`}
                       allow="autoplay; encrypted-media; picture-in-picture"
-                      className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full aspect-video min-h-full border-0"
+                      className="pointer-events-none relative z-10 top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full aspect-video min-h-full border-0"
                     />
                     <button
                       type="button"
