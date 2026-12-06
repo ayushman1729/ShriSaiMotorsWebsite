@@ -1,4 +1,4 @@
-﻿import { useState, useEffect, FormEvent } from 'react';
+﻿import { useState, useEffect, useRef, FormEvent } from 'react';
 import {
   ChevronLeft,
   ChevronRight,
@@ -10,6 +10,8 @@ import {
   Navigation,
   MessageCircle,
   CheckCircle2,
+  Volume2,
+  VolumeX,
 } from 'lucide-react';
 import { BIKES_CATALOG, DEALERSHIP, Language, buildWhatsAppUrl } from '../data/dealership';
 
@@ -30,6 +32,8 @@ function isShowroomOpenIST(): boolean {
 export function HeroCarousel({ lang, selectedModel, onOpenTerms }: HeroCarouselProps) {
   const [slideIndex, setSlideIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
+  const [isMuted, setIsMuted] = useState(true);
+  const videoIframeRef = useRef<HTMLIFrameElement>(null);
   const [loadedSlides, setLoadedSlides] = useState<Record<string, boolean>>({});
   const [isOpenNow, setIsOpenNow] = useState<boolean>(isShowroomOpenIST);
 
@@ -55,7 +59,24 @@ export function HeroCarousel({ lang, selectedModel, onOpenTerms }: HeroCarouselP
     }
   }, [selectedModel]);
 
+  const HERO_VIDEO = {
+    id: 'hero-video-film',
+    youtubeId: 'lQhlzc2gWTY',
+    start: 0,
+    end: 30,
+  };
+
   const slides = [
+    {
+      id: HERO_VIDEO.id,
+      type: 'video' as const,
+      alt: 'Hero MotoCorp Campaign Film — Shri Sai Motors',
+      image: '/images/hero-destini-banner.jpg',
+      mobileImage: '/images/hero-destini-mobile.jpg',
+      fallbackImage: '/images/hero-destini-mobile.jpg',
+      bgClass: 'bg-black',
+      imgClass: 'object-cover object-center',
+    },
     {
       id: 'destini-hero',
       type: 'full-bleed' as const,
@@ -96,12 +117,25 @@ export function HeroCarousel({ lang, selectedModel, onOpenTerms }: HeroCarouselP
   }, []);
 
   useEffect(() => {
-    if (isPaused) return;
+    if (isPaused || slideIndex === 0) return;
     const timer = setInterval(() => {
       setSlideIndex((prev) => (prev + 1) % slides.length);
-    }, 3000);
+    }, 4000);
     return () => clearInterval(timer);
-  }, [isPaused, slides.length]);
+  }, [isPaused, slideIndex, slides.length]);
+
+  function toggleMute() {
+    const nextMuted = !isMuted;
+    setIsMuted(nextMuted);
+    videoIframeRef.current?.contentWindow?.postMessage(
+      JSON.stringify({
+        event: 'command',
+        func: nextMuted ? 'mute' : 'unMute',
+        args: [],
+      }),
+      '*'
+    );
+  }
 
   function handleSubmit(e: FormEvent) {
     e.preventDefault();
@@ -143,29 +177,53 @@ export function HeroCarousel({ lang, selectedModel, onOpenTerms }: HeroCarouselP
                   slide.bgClass
                 } ${isActive ? 'opacity-100 z-10' : 'opacity-0 z-0 pointer-events-none'}`}
               >
-                <picture className="w-full h-full block relative">
-                  {!loadedSlides[slide.id] && (
-                    <div
-                      aria-hidden="true"
-                      className="absolute inset-0 bg-slate-800 animate-pulse"
+                {slide.type === 'video' ? (
+                  <div className="relative w-full h-full overflow-hidden bg-black">
+                    <iframe
+                      ref={videoIframeRef}
+                      title={slide.alt}
+                      src={`https://www.youtube.com/embed/${HERO_VIDEO.youtubeId}?autoplay=1&mute=1&loop=1&playlist=${HERO_VIDEO.youtubeId}&controls=0&modestbranding=1&rel=0&playsinline=1&iv_load_policy=3&disablekb=1&start=${HERO_VIDEO.start}&end=${HERO_VIDEO.end}&enablejsapi=1`}
+                      allow="autoplay; encrypted-media; picture-in-picture"
+                      className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full aspect-video min-h-full border-0"
                     />
-                  )}
-                  <source media="(max-width: 639px)" srcSet={slide.mobileImage} />
-                  <img
-                    src={slide.image}
-                    onLoad={() =>
-                      setLoadedSlides((prev) => ({ ...prev, [slide.id]: true }))
-                    }
-                    onError={(e) => {
-                      e.currentTarget.src = slide.fallbackImage;
-                      setLoadedSlides((prev) => ({ ...prev, [slide.id]: true }));
-                    }}
-                    alt={slide.alt}
-                    className={`w-full h-full ${slide.imgClass} transition-opacity duration-300 ${
-                      loadedSlides[slide.id] ? 'opacity-100' : 'opacity-0'
-                    }`}
-                  />
-                </picture>
+                    <button
+                      type="button"
+                      onClick={toggleMute}
+                      aria-label={isMuted ? 'Unmute video' : 'Mute video'}
+                      className="absolute bottom-3 right-3 z-20 w-9 h-9 rounded-full bg-black/65 hover:bg-[#EE2326] text-white flex items-center justify-center border border-white/20 transition cursor-pointer"
+                    >
+                      {isMuted ? (
+                        <VolumeX className="w-4 h-4" />
+                      ) : (
+                        <Volume2 className="w-4 h-4" />
+                      )}
+                    </button>
+                  </div>
+                ) : (
+                  <picture className="w-full h-full block relative">
+                    {!loadedSlides[slide.id] && (
+                      <div
+                        aria-hidden="true"
+                        className="absolute inset-0 bg-slate-800 animate-pulse"
+                      />
+                    )}
+                    <source media="(max-width: 639px)" srcSet={slide.mobileImage} />
+                    <img
+                      src={slide.image}
+                      onLoad={() =>
+                        setLoadedSlides((prev) => ({ ...prev, [slide.id]: true }))
+                      }
+                      onError={(e) => {
+                        e.currentTarget.src = slide.fallbackImage;
+                        setLoadedSlides((prev) => ({ ...prev, [slide.id]: true }));
+                      }}
+                      alt={slide.alt}
+                      className={`w-full h-full ${slide.imgClass} transition-opacity duration-300 ${
+                        loadedSlides[slide.id] ? 'opacity-100' : 'opacity-0'
+                      }`}
+                    />
+                  </picture>
+                )}
               </div>
             );
           })}
