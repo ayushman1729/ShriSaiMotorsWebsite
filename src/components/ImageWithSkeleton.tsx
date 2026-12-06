@@ -29,12 +29,13 @@ export function ImageWithSkeleton({
       {!loaded && (
         <div
           aria-hidden="true"
-          className={`absolute inset-0 animate-pulse ${skeletonClassName}`}
+          className={`absolute inset-0 skeleton-shimmer ${skeletonClassName}`}
         />
       )}
       <img
         ref={imgRef}
         src={src}
+        decoding="async"
         {...props}
         onLoad={(e) => {
           setLoaded(true);

@@ -43,13 +43,7 @@ export function App() {
   const [compareIds, setCompareIds] = useState<string[]>([]);
   const [isCompareOpen, setIsCompareOpen] = useState(false);
   const [isEnquireModalOpen, setIsEnquireModalOpen] = useState(false);
-  const [isLoadingPage, setIsLoadingPage] = useState(true);
   const [currentPage, setCurrentPage] = useState<PageRoute>(getRouteFromHash);
-
-  useEffect(() => {
-    const timer = setTimeout(() => setIsLoadingPage(false), 450);
-    return () => clearTimeout(timer);
-  }, []);
 
   useEffect(() => {
     const onHashChange = () => {
@@ -174,26 +168,6 @@ export function App() {
 
   return (
     <div className="min-h-screen flex flex-col bg-slate-50 text-slate-900">
-      {/* Brief Hero Branded Page Loader */}
-      {isLoadingPage && (
-        <div
-          aria-hidden="true"
-          className="fixed inset-0 z-[100] bg-white flex flex-col items-center justify-center gap-4 transition-opacity duration-300"
-        >
-          <img
-            src="/images/hero-horizontal-logo.png"
-            alt="Hero MotoCorp"
-            className="h-10 w-auto object-contain animate-pulse"
-          />
-          <div className="w-40 h-1 bg-slate-200 rounded-full overflow-hidden">
-            <div className="h-full w-2/3 bg-[#EE2326] rounded-full animate-pulse" />
-          </div>
-          <p className="text-[11px] font-bold uppercase tracking-widest text-slate-500">
-            Shri Sai Motors • Mahuadih
-          </p>
-        </div>
-      )}
-
       <Navbar
         lang={lang}
         currentPage={currentPage}

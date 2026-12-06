@@ -43,6 +43,7 @@ export function HeroCarousel({
   onNavigate,
 }: HeroCarouselProps) {
   const [isMuted, setIsMuted] = useState(true);
+  const [isVideoReady, setIsVideoReady] = useState(false);
   const [showSoundBadge, setShowSoundBadge] = useState(true);
   const hideBadgeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -176,6 +177,12 @@ export function HeroCarousel({
                   : 'aspect-[16/9]'
               } sm:aspect-auto sm:h-[540px] sm:min-h-0 lg:h-[calc(100vh-120px)] lg:min-h-[540px] lg:max-h-[680px] cursor-pointer select-none`}
             >
+              {!isVideoReady && (
+                <div
+                  aria-hidden="true"
+                  className="absolute inset-0 z-10 bg-neutral-900 skeleton-shimmer"
+                />
+              )}
               <video
                 ref={videoRef}
                 src="/videos/hero-film.mp4"
@@ -185,7 +192,11 @@ export function HeroCarousel({
                 loop
                 playsInline
                 preload="auto"
-                className="w-full h-full object-cover object-center"
+                onLoadedData={() => setIsVideoReady(true)}
+                onCanPlay={() => setIsVideoReady(true)}
+                className={`w-full h-full object-cover object-center transition-opacity duration-500 ${
+                  isVideoReady ? 'opacity-100' : 'opacity-0'
+                }`}
               />
               <div
                 aria-hidden="true"
