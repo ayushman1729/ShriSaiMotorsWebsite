@@ -361,11 +361,11 @@ export function LocationFooter({ lang, onNavigate, onOpenTerms }: LocationFooter
               <ul className="space-y-2.5 text-white/80">
                 <li>
                   <a
-                    href="#/enquiry"
+                    href="#/contact"
                     onClick={(e) => {
                       if (onNavigate) {
                         e.preventDefault();
-                        onNavigate('enquiry');
+                        onNavigate('contact');
                       }
                     }}
                     className="hover:text-white transition"

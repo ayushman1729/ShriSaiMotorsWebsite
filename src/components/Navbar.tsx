@@ -10,6 +10,7 @@ export type PageRoute =
   | 'reviews'
   | 'articles'
   | 'gallery'
+  | 'contact'
   | 'enquiry'
   | 'terms-of-use';
 
@@ -31,7 +32,7 @@ export function Navbar({ lang, currentPage, onNavigate, onToggleLang }: NavbarPr
     { page: 'reviews', href: '#/reviews', label: lang === 'en' ? 'Reviews' : 'रिव्यूज़' },
     { page: 'articles', href: '#/articles', label: lang === 'en' ? 'Articles' : 'लेख' },
     { page: 'gallery', href: '#/gallery', label: lang === 'en' ? 'Gallery' : 'गैलरी' },
-    { page: 'enquiry', href: '#/enquiry', label: lang === 'en' ? 'Enquiry' : 'पूछताछ' },
+    { page: 'contact', href: '#/contact', label: lang === 'en' ? 'Contact Us' : 'संपर्क करें' },
   ];
 
   return (

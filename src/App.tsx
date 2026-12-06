@@ -23,6 +23,7 @@ const VALID_ROUTES: PageRoute[] = [
   'reviews',
   'articles',
   'gallery',
+  'contact',
   'enquiry',
   'terms-of-use',
 ];
@@ -122,6 +123,7 @@ export function App() {
         return <ArticlesSection lang={lang} />;
       case 'gallery':
         return <GalleryTeamSection lang={lang} />;
+      case 'contact':
       case 'enquiry':
         return (
           <>
