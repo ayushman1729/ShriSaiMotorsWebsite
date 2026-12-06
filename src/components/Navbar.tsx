@@ -34,14 +34,17 @@ export function Navbar({ lang, onToggleLang, onNavigateHomeSection }: NavbarProp
               setActiveId('#home');
               onNavigateHomeSection?.();
             }}
-            className="flex items-center shrink-0"
+            className="flex flex-col items-start shrink-0"
             aria-label="Hero MotoCorp Shri Sai Motors Home"
           >
             <img
               src="/images/hero-horizontal-logo.png"
               alt="Hero"
-              className="h-10 sm:h-11 w-auto object-contain"
+              className="h-7 sm:h-8 w-auto object-contain"
             />
+            <span className="font-display text-[10px] sm:text-[11px] font-extrabold uppercase tracking-[0.14em] text-slate-900 leading-none mt-1">
+              {lang === 'en' ? 'Shri Sai Motors' : 'श्री साईं मोटर्स'}
+            </span>
           </a>
 
           {/* Centered Menu Links */}
