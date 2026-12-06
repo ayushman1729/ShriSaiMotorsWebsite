@@ -2,25 +2,36 @@
 import { Menu, X, Globe, Phone } from 'lucide-react';
 import { DEALERSHIP, Language } from '../data/dealership';
 
+export type PageRoute =
+  | 'home'
+  | 'products'
+  | 'offers'
+  | 'about'
+  | 'reviews'
+  | 'articles'
+  | 'gallery'
+  | 'enquiry'
+  | 'terms-of-use';
+
 interface NavbarProps {
   lang: Language;
+  currentPage: PageRoute;
+  onNavigate: (page: PageRoute) => void;
   onToggleLang: () => void;
-  onNavigateHomeSection?: () => void;
 }
 
-export function Navbar({ lang, onToggleLang, onNavigateHomeSection }: NavbarProps) {
+export function Navbar({ lang, currentPage, onNavigate, onToggleLang }: NavbarProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [activeId, setActiveId] = useState('#home');
 
-  const navLinks = [
-    { href: '#home', label: lang === 'en' ? 'Home' : 'होम' },
-    { href: '#products', label: lang === 'en' ? 'Products' : 'प्रोडक्ट्स' },
-    { href: '#offers', label: lang === 'en' ? 'Offers' : 'ऑफर्स' },
-    { href: '#about', label: lang === 'en' ? 'About Us' : 'हमारे बारे में' },
-    { href: '#reviews', label: lang === 'en' ? 'Reviews' : 'रिव्यूज़' },
-    { href: '#articles', label: lang === 'en' ? 'Articles' : 'लेख' },
-    { href: '#gallery', label: lang === 'en' ? 'Gallery' : 'गैलरी' },
-    { href: '#enquiry', label: lang === 'en' ? 'Enquiry' : 'पूछताछ' },
+  const navLinks: { page: PageRoute; href: string; label: string }[] = [
+    { page: 'home', href: '#/', label: lang === 'en' ? 'Home' : 'होम' },
+    { page: 'products', href: '#/products', label: lang === 'en' ? 'Products' : 'प्रोडक्ट्स' },
+    { page: 'offers', href: '#/offers', label: lang === 'en' ? 'Offers' : 'ऑफर्स' },
+    { page: 'about', href: '#/about', label: lang === 'en' ? 'About Us' : 'हमारे बारे में' },
+    { page: 'reviews', href: '#/reviews', label: lang === 'en' ? 'Reviews' : 'रिव्यूज़' },
+    { page: 'articles', href: '#/articles', label: lang === 'en' ? 'Articles' : 'लेख' },
+    { page: 'gallery', href: '#/gallery', label: lang === 'en' ? 'Gallery' : 'गैलरी' },
+    { page: 'enquiry', href: '#/enquiry', label: lang === 'en' ? 'Enquiry' : 'पूछताछ' },
   ];
 
   return (
@@ -29,10 +40,10 @@ export function Navbar({ lang, onToggleLang, onNavigateHomeSection }: NavbarProp
         <div className="flex items-center justify-between h-[76px]">
           {/* Official Horizontal Hero Logo Lockup */}
           <a
-            href="#home"
-            onClick={() => {
-              setActiveId('#home');
-              onNavigateHomeSection?.();
+            href="#/"
+            onClick={(e) => {
+              e.preventDefault();
+              onNavigate('home');
             }}
             className="flex flex-col items-start shrink-0"
             aria-label="Hero MotoCorp Shri Sai Motors Home"
@@ -50,16 +61,16 @@ export function Navbar({ lang, onToggleLang, onNavigateHomeSection }: NavbarProp
           {/* Centered Menu Links */}
           <nav className="hidden md:flex items-center gap-5 lg:gap-7">
             {navLinks.map((link) => {
-              const isActive = activeId === link.href;
+              const isActive = currentPage === link.page;
               return (
                 <a
-                  key={link.href}
+                  key={link.page}
                   href={link.href}
-                  onClick={() => {
-                    setActiveId(link.href);
-                    onNavigateHomeSection?.();
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigate(link.page);
                   }}
-                  className={`relative py-1 text-[16px] tracking-[0.01em] transition ${
+                  className={`relative py-1 text-[15px] lg:text-[16px] tracking-[0.01em] transition ${
                     isActive
                       ? 'text-[#EE2326] font-semibold'
                       : 'text-[#111827] font-medium hover:text-[#EE2326]'
@@ -74,7 +85,7 @@ export function Navbar({ lang, onToggleLang, onNavigateHomeSection }: NavbarProp
             })}
           </nav>
 
-          {/* Right Controls: Language + Direct Call Button */}
+          {/* Right Controls */}
           <div className="flex items-center gap-2.5 shrink-0">
             <button
               type="button"
@@ -87,10 +98,10 @@ export function Navbar({ lang, onToggleLang, onNavigateHomeSection }: NavbarProp
             </button>
 
             <a
-              href="#enquiry"
-              onClick={() => {
-                setActiveId('#enquiry');
-                onNavigateHomeSection?.();
+              href="#/enquiry"
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate('enquiry');
               }}
               className="inline-flex items-center justify-center px-2.5 sm:px-4 py-1.5 rounded bg-white hover:bg-red-50 border border-[#EE2326] text-[#EE2326] text-[11px] sm:text-xs font-semibold transition whitespace-nowrap"
             >
@@ -117,15 +128,15 @@ export function Navbar({ lang, onToggleLang, onNavigateHomeSection }: NavbarProp
         <div className="md:hidden border-t border-slate-200 bg-white px-4 py-3 space-y-1">
           {navLinks.map((link) => (
             <a
-              key={link.href}
+              key={link.page}
               href={link.href}
-              onClick={() => {
-                setActiveId(link.href);
+              onClick={(e) => {
+                e.preventDefault();
                 setMobileOpen(false);
-                onNavigateHomeSection?.();
+                onNavigate(link.page);
               }}
               className={`block px-3 py-2.5 rounded-lg text-sm font-medium ${
-                activeId === link.href
+                currentPage === link.page
                   ? 'text-[#EE2326] bg-red-50'
                   : 'text-slate-800 hover:bg-red-50 hover:text-[#EE2326]'
               }`}

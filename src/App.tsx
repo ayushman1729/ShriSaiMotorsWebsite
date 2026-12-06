@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { BIKES_CATALOG, BikeModel, Language } from './data/dealership';
-import { Navbar } from './components/Navbar';
+import { Navbar, PageRoute } from './components/Navbar';
 import { HeroCarousel } from './components/HeroCarousel';
 import { ProductsSection } from './components/ProductsSection';
 import { SpotlightSection } from './components/SpotlightSection';
@@ -13,6 +13,27 @@ import { LocationFooter } from './components/LocationFooter';
 import { CompareModal } from './components/CompareModal';
 import { EnquireModal } from './components/EnquireModal';
 import { TermsOfUsePage } from './components/TermsOfUsePage';
+import { EmiBookingHub } from './components/EmiBookingHub';
+
+const VALID_ROUTES: PageRoute[] = [
+  'home',
+  'products',
+  'offers',
+  'about',
+  'reviews',
+  'articles',
+  'gallery',
+  'enquiry',
+  'terms-of-use',
+];
+
+function getRouteFromHash(): PageRoute {
+  const raw = window.location.hash.replace(/^#\/?/, '').toLowerCase();
+  if (VALID_ROUTES.includes(raw as PageRoute)) {
+    return raw as PageRoute;
+  }
+  return 'home';
+}
 
 export function App() {
   const [lang, setLang] = useState<Language>('en');
@@ -21,42 +42,31 @@ export function App() {
   const [isCompareOpen, setIsCompareOpen] = useState(false);
   const [isEnquireModalOpen, setIsEnquireModalOpen] = useState(false);
   const [isLoadingPage, setIsLoadingPage] = useState(true);
-  const [showTermsPage, setShowTermsPage] = useState(
-    () => window.location.hash === '#/terms-of-use'
-  );
+  const [currentPage, setCurrentPage] = useState<PageRoute>(getRouteFromHash);
 
   useEffect(() => {
     const timer = setTimeout(() => setIsLoadingPage(false), 450);
     return () => clearTimeout(timer);
   }, []);
 
-  function handleOpenProductEnquiry(modelName: string) {
-    setSelectedModel(modelName);
-    setIsEnquireModalOpen(true);
-  }
-
   useEffect(() => {
     const onHashChange = () => {
-      const isTerms = window.location.hash === '#/terms-of-use';
-      setShowTermsPage(isTerms);
-      if (isTerms) window.scrollTo({ top: 0, behavior: 'smooth' });
+      setCurrentPage(getRouteFromHash());
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     };
     window.addEventListener('hashchange', onHashChange);
     return () => window.removeEventListener('hashchange', onHashChange);
   }, []);
 
-  function openTermsPage() {
-    window.location.hash = '#/terms-of-use';
-    setShowTermsPage(true);
+  function navigateTo(page: PageRoute) {
+    window.location.hash = page === 'home' ? '#/' : `#/${page}`;
+    setCurrentPage(page);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
-  function closeTermsPage() {
-    if (window.location.hash === '#/terms-of-use') {
-      window.history.pushState(null, '', '#home');
-    }
-    setShowTermsPage(false);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+  function handleOpenProductEnquiry(modelName: string) {
+    setSelectedModel(modelName);
+    setIsEnquireModalOpen(true);
   }
 
   function toggleLang() {
@@ -76,6 +86,78 @@ export function App() {
   }
 
   const compareModels = BIKES_CATALOG.filter((b) => compareIds.includes(b.id));
+
+  function renderPage() {
+    switch (currentPage) {
+      case 'products':
+        return (
+          <>
+            <ProductsSection
+              lang={lang}
+              onSelectModel={handleOpenProductEnquiry}
+              compareIds={compareIds}
+              onToggleCompare={handleToggleCompare}
+              onOpenCompare={() => setIsCompareOpen(true)}
+            />
+            <SpotlightSection lang={lang} onBookModel={handleOpenProductEnquiry} />
+          </>
+        );
+      case 'offers':
+        return (
+          <ServicesOffersSection
+            lang={lang}
+            onOpenEnquiry={(model) => handleOpenProductEnquiry(model ?? '')}
+          />
+        );
+      case 'about':
+        return (
+          <>
+            <AboutUsSection lang={lang} />
+            <GalleryTeamSection lang={lang} />
+          </>
+        );
+      case 'reviews':
+        return <ReviewsSection lang={lang} />;
+      case 'articles':
+        return <ArticlesSection lang={lang} />;
+      case 'gallery':
+        return <GalleryTeamSection lang={lang} />;
+      case 'enquiry':
+        return (
+          <>
+            <HeroCarousel
+              lang={lang}
+              selectedModel={selectedModel}
+              onQuickSelectModel={setSelectedModel}
+              onOpenTerms={() => navigateTo('terms-of-use')}
+            />
+            <EmiBookingHub lang={lang} selectedModel={selectedModel} />
+          </>
+        );
+      case 'terms-of-use':
+        return <TermsOfUsePage lang={lang} onBackHome={() => navigateTo('home')} />;
+      case 'home':
+      default:
+        return (
+          <>
+            <HeroCarousel
+              lang={lang}
+              selectedModel={selectedModel}
+              onQuickSelectModel={setSelectedModel}
+              onOpenTerms={() => navigateTo('terms-of-use')}
+            />
+            <SpotlightSection lang={lang} onBookModel={handleOpenProductEnquiry} />
+            <ProductsSection
+              lang={lang}
+              onSelectModel={handleOpenProductEnquiry}
+              compareIds={compareIds}
+              onToggleCompare={handleToggleCompare}
+              onOpenCompare={() => setIsCompareOpen(true)}
+            />
+          </>
+        );
+    }
+  }
 
   return (
     <div className="min-h-screen flex flex-col bg-slate-50 text-slate-900">
@@ -101,39 +183,18 @@ export function App() {
 
       <Navbar
         lang={lang}
+        currentPage={currentPage}
+        onNavigate={navigateTo}
         onToggleLang={toggleLang}
-        onNavigateHomeSection={() => setShowTermsPage(false)}
       />
+
       <main className="flex-1">
-        {showTermsPage ? (
-          <TermsOfUsePage lang={lang} onBackHome={closeTermsPage} />
-        ) : (
-          <>
-            <HeroCarousel
-              lang={lang}
-              selectedModel={selectedModel}
-              onQuickSelectModel={setSelectedModel}
-              onOpenTerms={openTermsPage}
-            />
-            <ProductsSection
-              lang={lang}
-              onSelectModel={handleOpenProductEnquiry}
-              compareIds={compareIds}
-              onToggleCompare={handleToggleCompare}
-              onOpenCompare={() => setIsCompareOpen(true)}
-            />
-            <SpotlightSection lang={lang} onBookModel={handleOpenProductEnquiry} />
-            <ServicesOffersSection
-              lang={lang}
-              onOpenEnquiry={(model) => handleOpenProductEnquiry(model ?? '')}
-            />
-            <AboutUsSection lang={lang} />
-            <GalleryTeamSection lang={lang} />
-            <ReviewsSection lang={lang} />
-            <ArticlesSection lang={lang} />
-          </>
-        )}
-        <LocationFooter lang={lang} onOpenTerms={openTermsPage} />
+        {renderPage()}
+        <LocationFooter
+          lang={lang}
+          onNavigate={navigateTo}
+          onOpenTerms={() => navigateTo('terms-of-use')}
+        />
       </main>
 
       {isCompareOpen && (
@@ -150,7 +211,7 @@ export function App() {
         isOpen={isEnquireModalOpen}
         initialProduct={selectedModel}
         onClose={() => setIsEnquireModalOpen(false)}
-        onOpenTerms={openTermsPage}
+        onOpenTerms={() => navigateTo('terms-of-use')}
       />
     </div>
   );

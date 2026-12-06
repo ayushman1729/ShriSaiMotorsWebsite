@@ -9,13 +9,15 @@ import {
   Bike,
 } from 'lucide-react';
 import { DEALERSHIP, Language, buildWhatsAppUrl } from '../data/dealership';
+import type { PageRoute } from './Navbar';
 
 interface LocationFooterProps {
   lang: Language;
+  onNavigate?: (page: PageRoute) => void;
   onOpenTerms: () => void;
 }
 
-export function LocationFooter({ lang, onOpenTerms }: LocationFooterProps) {
+export function LocationFooter({ lang, onNavigate, onOpenTerms }: LocationFooterProps) {
   function handleSaveContact() {
     const vcf = [
       'BEGIN:VCARD',
@@ -153,7 +155,16 @@ export function LocationFooter({ lang, onOpenTerms }: LocationFooterProps) {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           {/* Top White Hero Logo */}
           <div className="mb-10">
-            <a href="#home" aria-label="Hero MotoCorp Shri Sai Motors">
+            <a
+              href="#/"
+              onClick={(e) => {
+                if (onNavigate) {
+                  e.preventDefault();
+                  onNavigate('home');
+                }
+              }}
+              aria-label="Hero MotoCorp Shri Sai Motors"
+            >
               <img
                 src="/images/hero-horizontal-logo.png"
                 alt="Hero"
@@ -170,22 +181,58 @@ export function LocationFooter({ lang, onOpenTerms }: LocationFooterProps) {
               </h4>
               <ul className="space-y-2.5 text-white/80">
                 <li>
-                  <a href="#about" className="hover:text-white transition">
+                  <a
+                    href="#/about"
+                    onClick={(e) => {
+                      if (onNavigate) {
+                        e.preventDefault();
+                        onNavigate('about');
+                      }
+                    }}
+                    className="hover:text-white transition"
+                  >
                     {lang === 'en' ? 'About Shri Sai Motors' : 'श्री साईं मोटर्स परिचय'}
                   </a>
                 </li>
                 <li>
-                  <a href="#gallery" className="hover:text-white transition">
+                  <a
+                    href="#/gallery"
+                    onClick={(e) => {
+                      if (onNavigate) {
+                        e.preventDefault();
+                        onNavigate('gallery');
+                      }
+                    }}
+                    className="hover:text-white transition"
+                  >
                     {lang === 'en' ? 'Leadership Team' : 'नेतृत्व व टीम'}
                   </a>
                 </li>
                 <li>
-                  <a href="#gallery" className="hover:text-white transition">
+                  <a
+                    href="#/gallery"
+                    onClick={(e) => {
+                      if (onNavigate) {
+                        e.preventDefault();
+                        onNavigate('gallery');
+                      }
+                    }}
+                    className="hover:text-white transition"
+                  >
                     {lang === 'en' ? 'Showroom & 6-Ramp Workshop' : 'शोरूम व 6-रैंप वर्कशॉप'}
                   </a>
                 </li>
                 <li>
-                  <a href="#reviews" className="hover:text-white transition">
+                  <a
+                    href="#/reviews"
+                    onClick={(e) => {
+                      if (onNavigate) {
+                        e.preventDefault();
+                        onNavigate('reviews');
+                      }
+                    }}
+                    className="hover:text-white transition"
+                  >
                     {lang === 'en' ? 'Customer Reviews' : 'ग्राहकों के रिव्यू'}
                   </a>
                 </li>
@@ -207,37 +254,100 @@ export function LocationFooter({ lang, onOpenTerms }: LocationFooterProps) {
               </h4>
               <ul className="space-y-2.5 text-white/80">
                 <li>
-                  <a href="#products" className="hover:text-white transition">
+                  <a
+                    href="#/products"
+                    onClick={(e) => {
+                      if (onNavigate) {
+                        e.preventDefault();
+                        onNavigate('products');
+                      }
+                    }}
+                    className="hover:text-white transition"
+                  >
                     {lang === 'en' ? 'Motorcycles' : 'मोटरसाइकिल्स'}
                   </a>
                 </li>
                 <li>
-                  <a href="#products" className="hover:text-white transition">
+                  <a
+                    href="#/products"
+                    onClick={(e) => {
+                      if (onNavigate) {
+                        e.preventDefault();
+                        onNavigate('products');
+                      }
+                    }}
+                    className="hover:text-white transition"
+                  >
                     {lang === 'en' ? 'Scooters' : 'स्कूटर्स'}
                   </a>
                 </li>
                 <li>
-                  <a href="#articles" className="hover:text-white transition">
+                  <a
+                    href="#/articles"
+                    onClick={(e) => {
+                      if (onNavigate) {
+                        e.preventDefault();
+                        onNavigate('articles');
+                      }
+                    }}
+                    className="hover:text-white transition"
+                  >
                     {lang === 'en' ? 'Two Wheelers Tips' : 'लेख व राइडर टिप्स'}
                   </a>
                 </li>
                 <li>
-                  <a href="#offers" className="hover:text-white transition">
+                  <a
+                    href="#/offers"
+                    onClick={(e) => {
+                      if (onNavigate) {
+                        e.preventDefault();
+                        onNavigate('offers');
+                      }
+                    }}
+                    className="hover:text-white transition"
+                  >
                     {lang === 'en' ? 'Hero GoodLife' : 'हीरो गुडलाइफ'}
                   </a>
                 </li>
                 <li>
-                  <a href="#offers" className="hover:text-white transition">
+                  <a
+                    href="#/offers"
+                    onClick={(e) => {
+                      if (onNavigate) {
+                        e.preventDefault();
+                        onNavigate('offers');
+                      }
+                    }}
+                    className="hover:text-white transition"
+                  >
                     {lang === 'en' ? 'Insurance Renewal' : 'इंश्योरेंस रिन्यूअल'}
                   </a>
                 </li>
                 <li>
-                  <a href="#services" className="hover:text-white transition">
+                  <a
+                    href="#/offers"
+                    onClick={(e) => {
+                      if (onNavigate) {
+                        e.preventDefault();
+                        onNavigate('offers');
+                      }
+                    }}
+                    className="hover:text-white transition"
+                  >
                     {lang === 'en' ? 'Service & Maintenance' : 'सर्विस व मेंटेनेंस'}
                   </a>
                 </li>
                 <li>
-                  <a href="#services" className="hover:text-white transition">
+                  <a
+                    href="#/offers"
+                    onClick={(e) => {
+                      if (onNavigate) {
+                        e.preventDefault();
+                        onNavigate('offers');
+                      }
+                    }}
+                    className="hover:text-white transition"
+                  >
                     {lang === 'en' ? 'Genuine Spare Parts' : 'असली स्पेयर पार्ट्स'}
                   </a>
                 </li>
@@ -250,7 +360,16 @@ export function LocationFooter({ lang, onOpenTerms }: LocationFooterProps) {
               </h4>
               <ul className="space-y-2.5 text-white/80">
                 <li>
-                  <a href="#enquiry" className="hover:text-white transition">
+                  <a
+                    href="#/enquiry"
+                    onClick={(e) => {
+                      if (onNavigate) {
+                        e.preventDefault();
+                        onNavigate('enquiry');
+                      }
+                    }}
+                    className="hover:text-white transition"
+                  >
                     {lang === 'en' ? 'Contact Us' : 'संपर्क व पूछताछ'}
                   </a>
                 </li>
@@ -393,7 +512,13 @@ export function LocationFooter({ lang, onOpenTerms }: LocationFooterProps) {
           WhatsApp
         </a>
         <a
-          href="#enquiry"
+          href="#/enquiry"
+          onClick={(e) => {
+            if (onNavigate) {
+              e.preventDefault();
+              onNavigate('enquiry');
+            }
+          }}
           className="flex flex-col items-center justify-center py-2.5 text-[11px] font-bold bg-[#EE2326] active:bg-red-700 text-white transition"
         >
           <Bike className="w-4 h-4 mb-1" />
