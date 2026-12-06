@@ -2,7 +2,6 @@ import { useState, useEffect } from 'react';
 import { BIKES_CATALOG, BikeModel, Language } from './data/dealership';
 import { Navbar, PageRoute } from './components/Navbar';
 import { HeroCarousel } from './components/HeroCarousel';
-import { HomeHighlights } from './components/HomeHighlights';
 import { ProductsSection } from './components/ProductsSection';
 import { SpotlightSection } from './components/SpotlightSection';
 import { ServicesOffersSection } from './components/ServicesOffersSection';
@@ -159,8 +158,6 @@ export function App() {
               showOnlyOffers
               onOpenEnquiry={(model) => handleOpenProductEnquiry(model ?? '')}
             />
-            <HomeHighlights lang={lang} onNavigate={navigateTo} />
-            <SpotlightSection lang={lang} onBookModel={handleOpenProductEnquiry} />
             <ProductsSection
               lang={lang}
               onSelectModel={handleOpenProductEnquiry}
