@@ -121,7 +121,7 @@ export function LocationFooter({ lang, onNavigate, onOpenTerms }: LocationFooter
                   href={DEALERSHIP.googleMapsUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded bg-[#EE2326] hover:bg-red-700 text-white text-xs font-bold transition"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded bg-white hover:bg-slate-50 border border-[#EE2326] text-[#EE2326] text-xs font-bold transition"
                 >
                   <Navigation className="w-3.5 h-3.5" />
                   {lang === 'en' ? 'Get Directions' : 'मैप पर देखें'}

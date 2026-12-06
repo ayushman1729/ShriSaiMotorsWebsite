@@ -164,10 +164,10 @@ export function Navbar({
                 setMobileOpen(false);
                 onNavigate(link.page);
               }}
-              className={`block px-3 py-2.5 rounded-lg text-[16px] leading-[1.2] ${
+              className={`block px-3 py-2.5 text-[16px] leading-[1.2] transition ${
                 currentPage === link.page
-                  ? 'text-[#EE2326] bg-red-50 font-semibold'
-                  : 'text-black font-normal hover:bg-red-50 hover:text-[#EE2326]'
+                  ? 'text-[#EE2326] font-semibold'
+                  : 'text-black font-normal hover:text-[#EE2326]'
               }`}
             >
               {link.label}
