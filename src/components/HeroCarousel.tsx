@@ -172,7 +172,7 @@ export function HeroCarousel({
               aria-label={isMuted ? 'Tap to unmute video' : 'Tap to mute video'}
               className={`relative w-full ${
                 isHomePage
-                  ? 'h-[calc(100svh-14px-env(safe-area-inset-bottom))] min-h-[320px]'
+                  ? 'h-[100svh] min-h-[360px]'
                   : 'aspect-[16/9]'
               } sm:aspect-auto sm:h-[540px] sm:min-h-0 lg:h-[calc(100vh-120px)] lg:min-h-[540px] lg:max-h-[680px] cursor-pointer select-none`}
             >

@@ -47,7 +47,9 @@ export function Navbar({
     <header
       className={`z-50 border-b ${
         isMobileHome
-          ? 'absolute inset-x-0 top-0 border-transparent bg-black/90 backdrop-blur-none md:sticky md:top-0 md:border-slate-200 md:bg-white'
+          ? `fixed inset-x-0 top-0 border-transparent ${
+              mobileOpen ? 'bg-slate-950/95' : 'bg-gradient-to-b from-black/60 via-black/25 to-transparent'
+            } md:sticky md:top-0 md:border-slate-200 md:bg-none md:bg-white`
           : 'sticky top-0 border-slate-200 bg-white'
       }`}
     >
