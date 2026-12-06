@@ -63,8 +63,8 @@ export const DEALERSHIP = {
   workshopPhone: '+91 99185 31183',
   showroomPhones: ['+91 80816 91583', '+91 98389 91183', '+91 83186 85183'],
   timings: '9:00 AM – 6:00 PM',
-  rating: '4.1',
-  reviewCount: '111',
+  rating: '4.2',
+  reviewCount: '120',
   googleReviewUrl: 'https://g.page/r/CWdXwzmaf7GxEAE/review',
   googleMapsUrl:
     'https://www.google.com/maps/search/?api=1&query=Shri+Sai+Motors+Hero+MotoCorp+Belwa+Bazar+Mahuadih+Deoria',

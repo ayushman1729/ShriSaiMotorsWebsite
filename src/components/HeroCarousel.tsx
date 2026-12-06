@@ -20,10 +20,25 @@ interface HeroCarouselProps {
   onOpenTerms: () => void;
 }
 
+function isShowroomOpenIST(): boolean {
+  const now = new Date();
+  const istMinutes = now.getUTCHours() * 60 + now.getUTCMinutes() + 330;
+  const dayMinutes = ((istMinutes % 1440) + 1440) % 1440;
+  return dayMinutes >= 9 * 60 && dayMinutes < 18 * 60;
+}
+
 export function HeroCarousel({ lang, selectedModel, onOpenTerms }: HeroCarouselProps) {
   const [slideIndex, setSlideIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
   const [loadedSlides, setLoadedSlides] = useState<Record<string, boolean>>({});
+  const [isOpenNow, setIsOpenNow] = useState<boolean>(isShowroomOpenIST);
+
+  useEffect(() => {
+    const statusTimer = setInterval(() => {
+      setIsOpenNow(isShowroomOpenIST());
+    }, 60000);
+    return () => clearInterval(statusTimer);
+  }, []);
 
   // Submit An Enquiry Form State
   const [name, setName] = useState('');
@@ -229,12 +244,34 @@ export function HeroCarousel({ lang, selectedModel, onOpenTerms }: HeroCarouselP
                 </div>
 
                 <div className="flex items-center gap-3">
-                  <Clock className="w-4 h-4 text-emerald-600 shrink-0" />
+                  <Clock
+                    className={`w-4 h-4 shrink-0 ${
+                      isOpenNow ? 'text-emerald-600' : 'text-[#EE2326]'
+                    }`}
+                  />
                   <span className="text-sm">
-                    <span className="font-semibold text-emerald-700">
-                      {lang === 'en' ? 'Open now' : 'आज खुला है'}
+                    <span
+                      className={`font-semibold ${
+                        isOpenNow ? 'text-emerald-700' : 'text-[#EE2326]'
+                      }`}
+                    >
+                      {isOpenNow
+                        ? lang === 'en'
+                          ? 'Open now'
+                          : 'अभी खुला है'
+                        : lang === 'en'
+                          ? 'Closed now'
+                          : 'अभी बंद है'}
                     </span>
-                    <span className="text-slate-500"> • {DEALERSHIP.timings}</span>
+                    <span className="text-slate-500">
+                      {' '}
+                      •{' '}
+                      {isOpenNow
+                        ? DEALERSHIP.timings
+                        : lang === 'en'
+                          ? 'Opens 9:00 AM'
+                          : 'सुबह 9:00 बजे खुलेगा'}
+                    </span>
                   </span>
                 </div>
               </div>
@@ -252,7 +289,7 @@ export function HeroCarousel({ lang, selectedModel, onOpenTerms }: HeroCarouselP
                   <Star className="w-4 h-4 fill-amber-200" />
                 </div>
                 <span className="text-xs text-slate-500">
-                  ({DEALERSHIP.reviewCount} Reviews)
+                  ({DEALERSHIP.reviewCount}+ Reviews)
                 </span>
                 <a
                   href={DEALERSHIP.googleReviewUrl}
