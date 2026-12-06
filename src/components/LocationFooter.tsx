@@ -6,6 +6,7 @@ import {
   Download,
   Facebook,
   ExternalLink,
+  Bike,
 } from 'lucide-react';
 import { DEALERSHIP, Language, buildWhatsAppUrl } from '../data/dealership';
 
@@ -365,38 +366,38 @@ export function LocationFooter({ lang, onOpenTerms }: LocationFooterProps) {
       </footer>
 
       {/* Sticky Mobile Bottom Bar */}
-      <div className="fixed bottom-0 inset-x-0 z-40 sm:hidden bg-white border-t border-slate-200 shadow-[0_-6px_20px_rgba(0,0,0,0.08)] grid grid-cols-4">
+      <div className="fixed bottom-0 inset-x-0 z-40 sm:hidden bg-white/95 backdrop-blur-md border-t border-slate-200 shadow-[0_-8px_24px_rgba(0,0,0,0.08)] grid grid-cols-4 pb-[env(safe-area-inset-bottom)]">
         <a
           href={`tel:${DEALERSHIP.primaryTel}`}
-          className="flex flex-col items-center justify-center py-2.5 text-[11px] font-bold text-slate-800 hover:bg-slate-50"
+          className="flex flex-col items-center justify-center py-2.5 text-[11px] font-semibold text-slate-800 active:bg-slate-100 transition"
         >
-          <Phone className="w-4 h-4 text-red-600 mb-0.5" />
+          <Phone className="w-4 h-4 text-[#EE2326] mb-1" />
           {lang === 'en' ? 'Call' : 'कॉल'}
         </a>
         <a
           href={DEALERSHIP.googleMapsUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="flex flex-col items-center justify-center py-2.5 text-[11px] font-bold text-slate-800 hover:bg-slate-50 border-l border-slate-100"
+          className="flex flex-col items-center justify-center py-2.5 text-[11px] font-semibold text-slate-800 active:bg-slate-100 border-l border-slate-100 transition"
         >
-          <Navigation className="w-4 h-4 text-red-600 mb-0.5" />
+          <Navigation className="w-4 h-4 text-[#EE2326] mb-1" />
           {lang === 'en' ? 'Direction' : 'मैप'}
         </a>
         <a
           href={buildWhatsAppUrl('Namaste Shri Sai Motors, mujhe jankari chahiye.')}
           target="_blank"
           rel="noopener noreferrer"
-          className="flex flex-col items-center justify-center py-2.5 text-[11px] font-bold text-emerald-700 hover:bg-emerald-50 border-l border-slate-100"
+          className="flex flex-col items-center justify-center py-2.5 text-[11px] font-semibold text-emerald-700 active:bg-emerald-50 border-l border-slate-100 transition"
         >
-          <MessageCircle className="w-4 h-4 text-emerald-600 mb-0.5" />
+          <MessageCircle className="w-4 h-4 text-emerald-600 mb-1" />
           WhatsApp
         </a>
         <a
           href="#enquiry"
-          className="flex flex-col items-center justify-center py-2.5 text-[11px] font-bold bg-red-600 text-white"
+          className="flex flex-col items-center justify-center py-2.5 text-[11px] font-bold bg-[#EE2326] active:bg-red-700 text-white transition"
         >
-          <Mail className="w-4 h-4 mb-0.5" />
-          {lang === 'en' ? 'Book Ride' : 'बुक करें'}
+          <Bike className="w-4 h-4 mb-1" />
+          {lang === 'en' ? 'Test Ride' : 'टेस्ट राइड'}
         </a>
       </div>
     </>

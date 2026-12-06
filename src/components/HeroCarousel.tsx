@@ -68,7 +68,7 @@ export function HeroCarousel({ lang, selectedModel, onOpenTerms }: HeroCarouselP
       mobileImage: '/images/hero-xtreme160r-banner.jpg',
       fallbackImage: '/images/bike-sport.jpg',
       bgClass: 'bg-[#07080A]',
-      imgClass: 'object-cover object-center',
+      imgClass: 'object-contain sm:object-cover object-center',
     },
   ];
 

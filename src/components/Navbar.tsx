@@ -92,9 +92,12 @@ export function Navbar({ lang, onToggleLang, onNavigateHomeSection }: NavbarProp
                 setActiveId('#enquiry');
                 onNavigateHomeSection?.();
               }}
-              className="hidden sm:inline-flex items-center justify-center px-4 py-1.5 rounded bg-white hover:bg-red-50 border border-[#EE2326] text-[#EE2326] text-xs font-semibold transition"
+              className="inline-flex items-center justify-center px-2.5 sm:px-4 py-1.5 rounded bg-white hover:bg-red-50 border border-[#EE2326] text-[#EE2326] text-[11px] sm:text-xs font-semibold transition whitespace-nowrap"
             >
-              {lang === 'en' ? 'Book a Test Ride' : 'टेस्ट राइड बुक करें'}
+              <span className="sm:hidden">{lang === 'en' ? 'Test Ride' : 'टेस्ट राइड'}</span>
+              <span className="hidden sm:inline">
+                {lang === 'en' ? 'Book a Test Ride' : 'टेस्ट राइड बुक करें'}
+              </span>
             </a>
 
             <button
