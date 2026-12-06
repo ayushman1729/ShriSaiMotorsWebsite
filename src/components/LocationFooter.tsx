@@ -6,7 +6,6 @@ import {
   Download,
   Facebook,
   ExternalLink,
-  Bike,
 } from 'lucide-react';
 import { DEALERSHIP, Language, buildWhatsAppUrl } from '../data/dealership';
 import type { PageRoute } from './Navbar';
@@ -151,7 +150,7 @@ export function LocationFooter({ lang, onNavigate, onOpenTerms }: LocationFooter
       </section>
 
       {/* Official Hero MotoCorp Style Pure Black Footer */}
-      <footer className="bg-black text-white pt-14 pb-24 sm:pb-12">
+      <footer className="bg-black text-white pt-14 pb-12">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           {/* Top White Hero Logo */}
           <div className="mb-10">
@@ -483,48 +482,6 @@ export function LocationFooter({ lang, onNavigate, onOpenTerms }: LocationFooter
           </div>
         </div>
       </footer>
-
-      {/* Sticky Mobile Bottom Bar */}
-      <div className="fixed bottom-0 inset-x-0 z-40 sm:hidden bg-white/95 backdrop-blur-md border-t border-slate-200 shadow-[0_-8px_24px_rgba(0,0,0,0.08)] grid grid-cols-4 pb-[env(safe-area-inset-bottom)]">
-        <a
-          href={`tel:${DEALERSHIP.primaryTel}`}
-          className="flex flex-col items-center justify-center py-2.5 text-[11px] font-semibold text-slate-900 active:bg-slate-100 transition"
-        >
-          <Phone className="w-4 h-4 text-[#EE2326] mb-1" />
-          {lang === 'en' ? 'Call' : 'कॉल'}
-        </a>
-        <a
-          href={DEALERSHIP.googleMapsUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="flex flex-col items-center justify-center py-2.5 text-[11px] font-semibold text-slate-900 active:bg-slate-100 border-l border-slate-200 transition"
-        >
-          <Navigation className="w-4 h-4 text-[#EE2326] mb-1" />
-          {lang === 'en' ? 'Direction' : 'मैप'}
-        </a>
-        <a
-          href={buildWhatsAppUrl('Namaste Shri Sai Motors, mujhe jankari chahiye.')}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="flex flex-col items-center justify-center py-2.5 text-[11px] font-semibold text-slate-900 active:bg-slate-100 border-l border-slate-200 transition"
-        >
-          <MessageCircle className="w-4 h-4 text-emerald-600 mb-1" />
-          WhatsApp
-        </a>
-        <a
-          href="#/enquiry"
-          onClick={(e) => {
-            if (onNavigate) {
-              e.preventDefault();
-              onNavigate('enquiry');
-            }
-          }}
-          className="flex flex-col items-center justify-center py-2.5 text-[11px] font-bold text-slate-900 active:bg-slate-100 border-l border-slate-200 transition"
-        >
-          <Bike className="w-4 h-4 text-[#EE2326] mb-1" />
-          {lang === 'en' ? 'Test Ride' : 'टेस्ट राइड'}
-        </a>
-      </div>
     </>
   );
 }

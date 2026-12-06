@@ -30,7 +30,6 @@ export function Navbar({
   onOpenBookRide,
 }: NavbarProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
-  const isMobileHome = currentPage === 'home';
 
   const navLinks: { page: PageRoute; href: string; label: string }[] = [
     { page: 'home', href: '#/', label: lang === 'en' ? 'Home' : 'होम' },
@@ -43,12 +42,14 @@ export function Navbar({
     { page: 'contact', href: '#/contact', label: lang === 'en' ? 'Contact Us' : 'संपर्क करें' },
   ];
 
+  const isTransparentMobileHeader = currentPage === 'home' && !mobileOpen;
+
   return (
     <header
       className={`z-50 ${
-        isMobileHome
-          ? `fixed inset-x-0 top-0 ${
-              mobileOpen ? 'bg-slate-950/95' : 'bg-transparent'
+        currentPage === 'home'
+          ? `absolute inset-x-0 top-0 ${
+              mobileOpen ? 'bg-white border-b border-slate-200' : 'bg-transparent'
             } md:sticky md:top-0 md:border-b md:border-slate-200 md:bg-white`
           : 'sticky top-0 border-b border-slate-200 bg-white'
       }`}
@@ -69,12 +70,12 @@ export function Navbar({
               src="/images/hero-horizontal-logo.png"
               alt="Hero"
               className={`h-7 sm:h-8 w-auto object-contain ${
-                isMobileHome ? 'brightness-0 invert md:brightness-100 md:invert-0' : ''
+                isTransparentMobileHeader ? 'brightness-0 invert md:brightness-100 md:invert-0' : ''
               }`}
             />
             <span
               className={`font-display text-[10px] sm:text-[11px] font-extrabold uppercase tracking-[0.14em] leading-none mt-1 ${
-                isMobileHome ? 'text-white md:text-slate-900' : 'text-slate-900'
+                isTransparentMobileHeader ? 'text-white md:text-slate-900' : 'text-slate-900'
               }`}
             >
               {lang === 'en' ? 'Shri Sai Motors' : 'श्री साईं मोटर्स'}
@@ -114,7 +115,7 @@ export function Navbar({
               type="button"
               onClick={onToggleLang}
               className={`inline-flex items-center gap-1 px-2 py-1 rounded text-xs font-medium transition cursor-pointer ${
-                isMobileHome
+                isTransparentMobileHeader
                   ? 'text-white hover:text-[#EE2326] md:text-slate-500'
                   : 'text-slate-500 hover:text-[#EE2326]'
               }`}
@@ -139,7 +140,9 @@ export function Navbar({
               type="button"
               onClick={() => setMobileOpen(!mobileOpen)}
               className={`md:hidden p-2 rounded-md transition ${
-                isMobileHome ? 'text-white hover:bg-white/10' : 'text-slate-800 hover:bg-slate-100'
+                isTransparentMobileHeader
+                  ? 'text-white hover:bg-white/10'
+                  : 'text-slate-800 hover:bg-slate-100'
               }`}
               aria-label="Toggle menu"
             >
