@@ -103,12 +103,18 @@ export function HeroCarousel({ lang, selectedModel, onOpenTerms }: HeroCarouselP
             type="button"
             onClick={toggleMute}
             aria-label={isMuted ? 'Unmute video' : 'Mute video'}
-            className="absolute bottom-4 right-4 z-20 w-9 h-9 rounded-full bg-black/65 hover:bg-[#EE2326] text-white flex items-center justify-center border border-white/20 transition cursor-pointer"
+            className="absolute bottom-4 left-1/2 -translate-x-1/2 z-20 inline-flex items-center gap-2 px-4 py-2 rounded-full bg-black/70 hover:bg-[#EE2326] text-white text-xs font-semibold border border-white/25 backdrop-blur-xs transition cursor-pointer"
           >
             {isMuted ? (
-              <VolumeX className="w-4 h-4" />
+              <>
+                <VolumeX className="w-4 h-4" />
+                <span>{lang === 'en' ? 'Tap for Sound' : 'आवाज़ चालू करें'}</span>
+              </>
             ) : (
-              <Volume2 className="w-4 h-4" />
+              <>
+                <Volume2 className="w-4 h-4" />
+                <span>{lang === 'en' ? 'Mute Sound' : 'आवाज़ बंद करें'}</span>
+              </>
             )}
           </button>
         </div>
