@@ -45,12 +45,12 @@ export function Navbar({
 
   return (
     <header
-      className={`z-50 border-b ${
+      className={`z-50 ${
         isMobileHome
-          ? `fixed inset-x-0 top-0 border-transparent ${
-              mobileOpen ? 'bg-slate-950/95' : 'bg-gradient-to-b from-black/40 to-transparent'
-            } md:sticky md:top-0 md:border-slate-200 md:bg-none md:bg-white`
-          : 'sticky top-0 border-slate-200 bg-white'
+          ? `fixed inset-x-0 top-0 ${
+              mobileOpen ? 'bg-slate-950/95' : 'bg-transparent'
+            } md:sticky md:top-0 md:border-b md:border-slate-200 md:bg-white`
+          : 'sticky top-0 border-b border-slate-200 bg-white'
       }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
