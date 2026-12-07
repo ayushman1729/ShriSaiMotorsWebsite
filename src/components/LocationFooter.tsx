@@ -162,6 +162,7 @@ export function LocationFooter({ lang, onNavigate, onOpenTerms }: LocationFooter
                   onNavigate('home');
                 }
               }}
+              className="inline-flex flex-col items-start"
               aria-label="Hero MotoCorp Shri Sai Motors"
             >
               <img
@@ -169,6 +170,9 @@ export function LocationFooter({ lang, onNavigate, onOpenTerms }: LocationFooter
                 alt="Hero"
                 className="h-7 sm:h-8 w-auto object-contain brightness-0 invert"
               />
+              <span className="font-transducer text-[10px] sm:text-[11px] font-extrabold uppercase tracking-[0.14em] leading-none mt-1 text-white">
+                {lang === 'en' ? 'Shri Sai Motors' : 'श्री साईं मोटर्स'}
+              </span>
             </a>
           </div>
 
