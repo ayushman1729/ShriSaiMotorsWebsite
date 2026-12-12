@@ -158,27 +158,27 @@ export function ServicesOffersSection({
             </div>
 
             <a
-              href={buildWhatsAppUrl('Namaste, mujhe Gurudakshina offer aur teacher benefits ke baare mein jaankari chahiye.')}
+              href={buildWhatsAppUrl('Namaste, mujhe apni purani bike exchange karke nayi Hero bike lene ke baare mein jaankari chahiye.')}
               target="_blank"
               rel="noopener noreferrer"
               className="group relative min-h-[460px] overflow-hidden bg-black shadow-sm transition-shadow duration-300 hover:shadow-xl lg:min-h-0 [clip-path:polygon(0_0,100%_0,100%_93%,93%_100%,0_100%)]"
             >
               <ImageWithSkeleton
-                src="/images/offer-gurudakshina.jpg"
-                alt="Gurudakshina Offer"
+                src="/images/offer-exchange.jpg"
+                alt="Exchange your Bike"
                 wrapperClassName="absolute inset-0"
                 skeletonClassName="bg-slate-800"
-                className="h-full w-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-105"
+                className="h-full w-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black via-black/70 via-35% to-transparent" />
               <div className="absolute inset-x-0 bottom-0 p-7 sm:p-8 text-white">
                 <h3 className="font-display text-2xl sm:text-[26px] font-bold tracking-tight">
-                  {lang === 'en' ? 'Gurudakshina Offer' : 'गुरुदक्षिणा ऑफर'}
+                  {lang === 'en' ? 'Exchange your Bike' : 'बाइक एक्सचेंज करें'}
                 </h3>
                 <p className="mt-2 max-w-md text-[13px] leading-relaxed text-white/80">
                   {lang === 'en'
-                    ? 'Exclusive offer for Teachers, get up to Rs. 3,700 off'
-                    : 'शिक्षकों के लिए विशेष ऑफर, ₹3,700 तक की छूट पाएं'}
+                    ? 'Upgrade your ride'
+                    : 'अपनी राइड अपग्रेड करें'}
                 </p>
                 <span className="mt-5 flex items-center justify-between border-t border-white/15 pt-4 text-base font-bold">
                   {lang === 'en' ? 'Know More' : 'और जानें'}
