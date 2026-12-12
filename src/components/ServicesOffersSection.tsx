@@ -170,7 +170,7 @@ export function ServicesOffersSection({
                 skeletonClassName="bg-slate-800"
                 className="h-full w-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-black via-black/70 via-35% to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/25 via-25% to-transparent" />
               <div className="absolute inset-x-0 bottom-0 p-7 sm:p-8 text-white">
                 <h3 className="font-display text-2xl sm:text-[26px] font-bold tracking-tight">
                   {lang === 'en' ? 'Exchange your Bike' : 'बाइक एक्सचेंज करें'}
